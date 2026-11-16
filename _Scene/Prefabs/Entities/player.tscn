@@ -27,13 +27,21 @@
 [ext_resource type="Texture2D" uid="uid://bwbai8vtohf7p" path="res://Assets/2D/Entities/MC/Front/F_Walk_2.png" id="18_wi1o0"]
 [ext_resource type="Texture2D" uid="uid://bk3rlm6uxvqxp" path="res://Assets/2D/Entities/MC/Front/F_Walk_3.png" id="19_mqpu5"]
 [ext_resource type="Texture2D" uid="uid://f2uxnhunuk62" path="res://Assets/2D/Entities/MC/Front/F_Walk_4.png" id="20_5vsx7"]
+[ext_resource type="Texture2D" uid="uid://h5l6nkn66di8" path="res://Assets/2D/Entities/MC/Front/f_smash_1.png" id="21_mqpu5"]
 [ext_resource type="Texture2D" uid="uid://cosapglwlmh3p" path="res://Assets/2D/Entities/MC/Left/L_Walk_1.png" id="21_q1ebp"]
+[ext_resource type="Texture2D" uid="uid://pu7q2fw57aok" path="res://Assets/2D/Entities/MC/Front/f_smash_2.png" id="22_5vsx7"]
 [ext_resource type="Texture2D" uid="uid://bnayr11wekp13" path="res://Assets/2D/Entities/MC/Left/L_Walk_2.png" id="22_cpu32"]
 [ext_resource type="Texture2D" uid="uid://bgpipgf6l85dk" path="res://Assets/2D/Entities/MC/Left/L_Walk_3.png" id="23_p13j7"]
+[ext_resource type="Texture2D" uid="uid://cskftbc4ropss" path="res://Assets/2D/Entities/MC/Front/f_smash_3.png" id="23_q1ebp"]
+[ext_resource type="Texture2D" uid="uid://dwsmndtuef3h8" path="res://Assets/2D/Entities/MC/Front/f_smash_4.png" id="24_cpu32"]
 [ext_resource type="Texture2D" uid="uid://donesy8tn6dyd" path="res://Assets/2D/Entities/MC/Left/L_Walk_4.png" id="24_oiw5a"]
 [ext_resource type="Texture2D" uid="uid://c0exnir8ubyra" path="res://Assets/2D/Entities/MC/Right/R_Walk_1.png" id="25_o3qpv"]
+[ext_resource type="Texture2D" uid="uid://b5s6bgsab6npv" path="res://Assets/2D/Entities/MC/Front/f_slice_1.png" id="25_p13j7"]
 [ext_resource type="Texture2D" uid="uid://bmlbn0hwr0c6p" path="res://Assets/2D/Entities/MC/Right/R_Walk_2.png" id="26_6gfrf"]
+[ext_resource type="Texture2D" uid="uid://dqli660ckxq6m" path="res://Assets/2D/Entities/MC/Front/f_slice_2.png" id="26_oiw5a"]
+[ext_resource type="Texture2D" uid="uid://caeeer8w65e0w" path="res://Assets/2D/Entities/MC/Front/f_slice_3.png" id="27_o3qpv"]
 [ext_resource type="Texture2D" uid="uid://b0eufb35esv6p" path="res://Assets/2D/Entities/MC/Right/R_Walk_3.png" id="27_ryjkr"]
+[ext_resource type="Texture2D" uid="uid://dt2ujxlfutbrq" path="res://Assets/2D/Entities/MC/Front/f_slice_4.png" id="28_6gfrf"]
 [ext_resource type="Texture2D" uid="uid://on6uf7uwk4rb" path="res://Assets/2D/Entities/MC/Right/R_Walk_4.png" id="28_i2lll"]
 [ext_resource type="Script" uid="uid://df2eswoe5kphj" path="res://Scripts/Entities/player_movement.gd" id="29_movement"]
 [ext_resource type="Texture2D" uid="uid://dny6h2xm3simw" path="res://Assets/2D/Entities/shadow.png" id="30_ww1br"]
@@ -137,6 +145,40 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("21_mqpu5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_5vsx7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_q1ebp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_cpu32")
+}],
+"loop": 0,
+"name": &"Smash_F",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_p13j7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_oiw5a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_o3qpv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_6gfrf")
+}],
+"loop": 0,
+"name": &"Sword_F",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("13_k1ahn")
 }, {
 "duration": 1.0,
@@ -221,7 +263,7 @@ size = Vector3(1.5521698, 3.095459, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=730588806 groups=["player"]]
 script = ExtResource("29_movement")
-max_health = 1000.0
+max_health = 800.0
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=487073574]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.92889214, 0)
@@ -229,8 +271,9 @@ billboard = 2
 shaded = true
 alpha_cut = 1
 sprite_frames = SubResource("SpriteFrames_mxsx2")
-animation = &"Cast_F"
-frame_progress = 0.14942414
+animation = &"Smash_F"
+frame = 3
+frame_progress = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1428352168]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.054618835, 0.78294444, 0)

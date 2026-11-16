@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://ckoj8gf8ndm0g"]
+
+[ext_resource type="Script" uid="uid://c4axgejo20rt3" path="res://Scripts/Game/the_library.gd" id="1_7psvc"]
+[ext_resource type="PackedScene" uid="uid://b41bltjr1ahnw" path="res://Assets/3D/Arena/boss_2_arena.fbx" id="1_nsu57"]
+[ext_resource type="Texture2D" uid="uid://btm55q5bd4hk1" path="res://Assets/2D/UI/Books/book1.png" id="2_4vb07"]
+[ext_resource type="Sky" uid="uid://dns7it6x7enyo" path="res://Externals/Binbun/SkiesFull/assets/BinbunSky/skies/stylized/stylized_cold_sky_02.tres" id="2_n4jhn"]
+[ext_resource type="Texture2D" uid="uid://dp5117ohss0qe" path="res://Assets/2D/UI/Books/book2.png" id="3_7psvc"]
+[ext_resource type="FontFile" uid="uid://yk0hvqw24mlv" path="res://Assets/Font/Cinzel-Bold.otf" id="4_a8jw1"]
+[ext_resource type="PackedScene" uid="uid://jwprsyprrpye" path="res://_Scene/Prefabs/Entities/player.tscn" id="4_hrcxi"]
+[ext_resource type="Texture2D" uid="uid://eq3uc8u0x4g1" path="res://Assets/2D/UI/Books/book3.png" id="4_nlru2"]
+[ext_resource type="Texture2D" uid="uid://73g2pu70n0su" path="res://Assets/2D/UI/Books/book4.png" id="5_d6lvy"]
+
+[sub_resource type="Environment" id="Environment_n4jhn"]
+background_mode = 2
+sky = ExtResource("2_n4jhn")
+ambient_light_source = 3
+glow_enabled = true
+glow_bloom = 0.5
+fog_enabled = true
+fog_light_color = Color(0.6603167, 0.50727713, 0.48940444, 1)
+fog_density = 0.001
+fog_sky_affect = 0.0
+fog_height = 0.1
+fog_height_density = 0.01
+adjustment_enabled = true
+adjustment_brightness = 1.2
+adjustment_saturation = 1.3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d6lvy"]
+size = Vector3(80, 5, 80)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4vb07"]
+size = Vector3(35, 10, 17)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7psvc"]
+size = Vector3(35, 10, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nlru2"]
+size = Vector3(35, 10, 16)
+
+[node name="TheLibrary" type="Node3D" unique_id=1436432052]
+script = ExtResource("1_7psvc")
+
+[node name="Arena" type="Node3D" parent="." unique_id=1291998192]
+
+[node name="boss_2_arena" parent="Arena" unique_id=687613744 instance=ExtResource("1_nsu57")]
+
+[node name="Decor" type="Node3D" parent="Arena" unique_id=690971892]
+
+[node name="Sprite3D" type="Sprite3D" parent="Arena/Decor" unique_id=773117381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.86645, 19.29505, -40.982483)
+shaded = true
+texture = ExtResource("2_4vb07")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Arena/Decor" unique_id=1976950122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.376204, 12.781233, -40.256966)
+shaded = true
+texture = ExtResource("3_7psvc")
+
+[node name="Sprite3D3" type="Sprite3D" parent="Arena/Decor" unique_id=1737390165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.007597, 5.48707, -41.55105)
+shaded = true
+texture = ExtResource("4_nlru2")
+
+[node name="Sprite3D4" type="Sprite3D" parent="Arena/Decor" unique_id=203963256]
+transform = Transform3D(0.5342814, 0, 0.2730264, 0, 0.59999996, 0, -0.2730264, 0, 0.5342814, 1.2677536, 27.16446, -42.829277)
+shaded = true
+texture = ExtResource("5_d6lvy")
+
+[node name="Sprite3D5" type="Sprite3D" parent="Arena/Decor" unique_id=426878183]
+transform = Transform3D(0.4028769, 0, -0.2961253, 0, 0.5, 0, 0.2961253, 0, 0.4028769, 28.200186, 12.781233, -51.32322)
+shaded = true
+texture = ExtResource("4_nlru2")
+
+[node name="Sprite3D6" type="Sprite3D" parent="Arena/Decor" unique_id=2088051106]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 26.65449, 19.29505, 41.96169)
+shaded = true
+texture = ExtResource("2_4vb07")
+
+[node name="Sprite3D7" type="Sprite3D" parent="Arena/Decor" unique_id=59024812]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10.588165, 12.781233, 41.236176)
+shaded = true
+texture = ExtResource("3_7psvc")
+
+[node name="Sprite3D8" type="Sprite3D" parent="Arena/Decor" unique_id=263482696]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.795635, 5.48707, 42.53026)
+shaded = true
+texture = ExtResource("4_nlru2")
+
+[node name="Sprite3D9" type="Sprite3D" parent="Arena/Decor" unique_id=1834248917]
+transform = Transform3D(-0.5342813, 0, -0.2730264, 0, 0.59999996, 0, 0.2730264, 0, -0.5342813, 1.5202851, 27.16446, 43.808487)
+shaded = true
+texture = ExtResource("5_d6lvy")
+
+[node name="Sprite3D10" type="Sprite3D" parent="Arena/Decor" unique_id=1853306717]
+transform = Transform3D(-0.40287694, 0, 0.29612526, 0, 0.5, 0, -0.29612526, 0, -0.40287694, -25.412146, 12.781233, 52.302433)
+shaded = true
+texture = ExtResource("4_nlru2")
+
+[node name="Sprite3D11" type="Sprite3D" parent="Arena/Decor" unique_id=1517845384]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -40.078068, 19.29505, 25.750076)
+shaded = true
+texture = ExtResource("2_4vb07")
+
+[node name="Sprite3D12" type="Sprite3D" parent="Arena/Decor" unique_id=2106648052]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -39.35255, 12.781233, -11.492577)
+shaded = true
+texture = ExtResource("3_7psvc")
+
+[node name="Sprite3D13" type="Sprite3D" parent="Arena/Decor" unique_id=1397803332]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -40.646633, 5.48707, 13.891224)
+shaded = true
+texture = ExtResource("4_nlru2")
+
+[node name="Sprite3D14" type="Sprite3D" parent="Arena/Decor" unique_id=1599222170]
+transform = Transform3D(-0.27302638, 0, 0.5342813, 0, 0.59999996, 0, -0.5342813, 0, -0.27302638, -41.924862, 27.16446, 0.6158727)
+shaded = true
+texture = ExtResource("5_d6lvy")
+
+[node name="Sprite3D15" type="Sprite3D" parent="Arena/Decor" unique_id=1303573486]
+transform = Transform3D(0.29612526, 0, 0.4028769, 0, 0.5, 0, -0.4028769, 0, 0.29612526, -50.418804, 12.781233, -26.316559)
+shaded = true
+texture = ExtResource("4_nlru2")
+
+[node name="Sprite3D16" type="Sprite3D" parent="Arena/Decor" unique_id=974226377]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 42.866104, 19.29505, -24.770866)
+shaded = true
+texture = ExtResource("2_4vb07")
+
+[node name="Sprite3D17" type="Sprite3D" parent="Arena/Decor" unique_id=1072382143]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 42.14059, 12.781233, 12.471788)
+shaded = true
+texture = ExtResource("3_7psvc")
+
+[node name="Sprite3D18" type="Sprite3D" parent="Arena/Decor" unique_id=1729949283]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 43.434673, 5.48707, -12.912012)
+shaded = true
+texture = ExtResource("4_nlru2")
+
+[node name="Sprite3D19" type="Sprite3D" parent="Arena/Decor" unique_id=1286047505]
+transform = Transform3D(0.27302644, 0, -0.5342813, 0, 0.5999999, 0, 0.5342813, 0, 0.27302644, 44.712902, 27.16446, 0.3633374)
+shaded = true
+texture = ExtResource("5_d6lvy")
+
+[node name="Sprite3D20" type="Sprite3D" parent="Arena/Decor" unique_id=924565480]
+transform = Transform3D(-0.29612523, 0, -0.40287694, 0, 0.5, 0, 0.40287694, 0, -0.29612523, 53.20685, 12.781233, 27.295769)
+shaded = true
+texture = ExtResource("4_nlru2")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Arena" unique_id=244866094]
+environment = SubResource("Environment_n4jhn")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Arena" unique_id=562896810]
+transform = Transform3D(1, 0, 0, 0, -0.9659258, 0.25881907, 0, -0.25881907, -0.9659258, 0, 14.504151, 21.530375)
+
+[node name="Player" parent="." unique_id=730588806 instance=ExtResource("4_hrcxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1153696, 9.512485)
+
+[node name="Tiltilation" type="Node3D" parent="." unique_id=1809956575]
+
+[node name="T1" type="Label3D" parent="Tiltilation" unique_id=1085522878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.549602, 4.353258, -8.934903)
+pixel_size = 0.001
+outline_render_priority = 0
+text = "And so they moved."
+font = ExtResource("4_a8jw1")
+font_size = 1000
+outline_size = 50
+
+[node name="T2" type="Label3D" parent="Tiltilation" unique_id=1529741680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29534912, 3.3377085, -8.934903)
+pixel_size = 0.001
+outline_render_priority = 0
+text = "Swayed like swings."
+font = ExtResource("4_a8jw1")
+font_size = 1000
+outline_size = 50
+
+[node name="T3" type="Label3D" parent="Tiltilation" unique_id=944016663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7860126, 2.3097668, -8.934903)
+pixel_size = 0.001
+outline_render_priority = 0
+text = "Back to front."
+font = ExtResource("4_a8jw1")
+font_size = 1000
+outline_size = 50
+
+[node name="Death" type="Area3D" parent="." unique_id=1200333440]
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Death" unique_id=284671443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.210194, 0)
+shape = SubResource("BoxShape3D_d6lvy")
+
+[node name="AggroRange" type="Area3D" parent="." unique_id=871909866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.152739)
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AggroRange" unique_id=1479844346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.484892, 8.177435)
+shape = SubResource("BoxShape3D_4vb07")
+
+[node name="MeleeZone" type="Area3D" parent="." unique_id=380560504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0240889, -10.152739)
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeleeZone" unique_id=1222885811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.484892, 3.7776456)
+shape = SubResource("BoxShape3D_7psvc")
+
+[node name="RangeZone" type="Area3D" parent="." unique_id=1353522405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0240889, -10.152739)
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RangeZone" unique_id=1311399878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.484892, 7.7473764)
+shape = SubResource("BoxShape3D_nlru2")
+
+[connection signal="body_entered" from="Death" to="." method="_on_death_body_entered"]
+[connection signal="body_entered" from="AggroRange" to="." method="_on_aggro_range_body_entered"]
+[connection signal="body_entered" from="MeleeZone" to="." method="_on_melee_zone_body_entered"]
+[connection signal="body_exited" from="MeleeZone" to="." method="_on_melee_zone_body_exited"]
+[connection signal="body_entered" from="RangeZone" to="." method="_on_range_zone_body_entered"]
+[connection signal="body_exited" from="RangeZone" to="." method="_on_range_zone_body_exited"]

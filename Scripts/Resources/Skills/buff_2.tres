@@ -1,16 +1,14 @@
 [gd_resource type="Resource" script_class="SkillResource" format=3 uid="uid://yvxp482d63ej"]
 
 [ext_resource type="Script" uid="uid://v2f352072rk5" path="res://Scripts/Resources/skill_resource.gd" id="1_pq8ie"]
-[ext_resource type="Texture2D" uid="uid://cqivmucteuw5v" path="res://Assets/2D/Icons/Skills/Placeholder/18.png" id="2_6aocd"]
+[ext_resource type="Texture2D" uid="uid://q8k73of7ylg8" path="res://Assets/2D/Icons/Skills/dash.png" id="2_6aocd"]
 
 [resource]
 script = ExtResource("1_pq8ie")
 skill_name = "Dash"
 skill_icon = ExtResource("2_6aocd")
-skill_description = "Instantly dash 2 metres in your direction of travel. If stationary, dash forward relative to the camera. Does not grant invulnerability."
+skill_description = "Instantly dash 10 metres in your direction of travel. If stationary, dash forward relative to the camera. Does not grant invulnerability."
 skill_cooldown = 3
 skill_range = 2
-cast_time = 0
-skill_damage = 0
 skill_effect = 3
-dash_distance = 2
+dash_distance = 10.0

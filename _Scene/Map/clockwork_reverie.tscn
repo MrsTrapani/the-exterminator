@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d1ei21obo3bpr"]
 
 [ext_resource type="Script" uid="uid://d2jp2e7qty0nn" path="res://Scripts/Game/clockwork_reverie.gd" id="1_weve7"]
-[ext_resource type="Sky" uid="uid://dns7it6x7enyo" path="res://Externals/Binbun/SkiesFull/assets/BinbunSky/skies/stylized/stylized_cold_sky_02.tres" id="2_2bi1r"]
+[ext_resource type="Sky" path="res://Material/ClockworkSky.tres" id="2_2bi1r"]
 [ext_resource type="PackedScene" uid="uid://jwprsyprrpye" path="res://_Scene/Prefabs/Entities/player.tscn" id="2_h8a0l"]
 [ext_resource type="Script" uid="uid://v2f352072rk5" path="res://Scripts/Resources/skill_resource.gd" id="2_jscby"]
 [ext_resource type="PackedScene" uid="uid://tx2s0gifyxv7" path="res://_Scene/UI/battle_ui.tscn" id="3_h8a0l"]
@@ -154,6 +154,7 @@ debug_skills = Array[ExtResource("2_jscby")]([ExtResource("3_jvdnu"), ExtResourc
 battle_ui = NodePath("BattleUI")
 boss_intro_ui = NodePath("BossIntroUI")
 pause_ui = NodePath("PauseUI")
+opening_speech = "They can send as many spellblades as they want. IT WILL NEVER WORK!"
 
 [node name="Arena" parent="." unique_id=472753251 instance=ExtResource("12_kupas")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
@@ -741,18 +742,18 @@ shape = SubResource("BoxShape3D_q5aiq")
 [node name="BattleManager" type="Node" parent="." unique_id=1805988053]
 script = ExtResource("15_jidh2")
 battle_resource = ExtResource("20_battle")
-minutes_bygone_dialogue = "\"Time waits for no one. With each tick of the hand, your end thus approaches!\""
-hourstrike_dialogue = "\"From the first hour, your suffering begins!\""
-ringtone_dialogue = "\"May the chime spread and consume you!\""
-reverse_ringtone_dialogue = "\"May the chime surround and consume you!\""
-quarterchime_dialogue = "\"Run, little spellblade. Run and take cover!\""
-overclock_dialogue = "\"Time sure flies when you're having fun...\""
-ringinghour_dialogue = "\"From the first hour, the chime spreads!\""
-reverse_ringinghour_dialogue = "\"From the first hour, the chime surrounds!\""
-overclockedquarter_dialogue = "\"Tick-tock, tick-tock! Take cover, little spellblade!\""
-reverse_ravenous_dialogue = "\"Feel the encroaching darkness spreading towards you!\""
-ravenous_dialogue = "\"Feel the encroaching darkness surrounding you!\""
-finalchime_dialogue = "\"Everything comes to an end...\""
+minutes_bygone_dialogue = "Time waits for no one. With each tick of the hand, your end thus approaches!"
+hourstrike_dialogue = "From the first hour, your suffering begins!"
+ringtone_dialogue = "May the chime spread and consume you!"
+reverse_ringtone_dialogue = "May the chime surround and consume you!"
+quarterchime_dialogue = "Run, little spellblade. Run and seek safety!"
+overclock_dialogue = "Time sure flies when you're having fun..."
+ringinghour_dialogue = "From the first hour, the chime spreads!"
+reverse_ringinghour_dialogue = "From the first hour, the chime surrounds!"
+overclockedquarter_dialogue = "Tick-tock, tick-tock! Seek safety, little spellblade!"
+reverse_ravenous_dialogue = "Feel the encroaching darkness spreading towards you!"
+ravenous_dialogue = "Feel the encroaching darkness surrounding you!"
+finalchime_dialogue = "Everything comes to an end..."
 
 [node name="MinutesBygone" type="Node" parent="." unique_id=1909165746]
 script = ExtResource("17_2vnmd")
@@ -780,6 +781,9 @@ libraries/ = SubResource("AnimationLibrary_855dx")
 
 [node name="PauseUI" parent="." unique_id=1508273143 instance=ExtResource("33_ljptq")]
 visible = false
+
+[node name="BossCam" type="Camera3D" parent="." unique_id=1477940859]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 7.6015015, 15.475733)
 
 [connection signal="body_entered" from="AggroRange" to="." method="_on_aggro_range_body_entered"]
 [connection signal="body_entered" from="MeleeZone" to="SkillHandler" method="_on_melee_zone_body_entered"]

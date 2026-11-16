@@ -1,0 +1,25 @@
+~ start
+if GameState.boss_1_killed
+	Librarian Jace: “Shhh! Do keep your voice down! This is a library, not a tavern! People come here to learn, not to listen to your mindless ramblings!”
+	Librarian Jace: “Hmph… Although, now that I look at you, I don’t believe we’ve met before. You must be new around here.”
+	Librarian Jace: “Well, no matter. I am the village librarian, entrusted with preserving the history and knowledge of this quaint little town.”
+	Librarian Jace: “Quite fascinating, really. We have shelves upon shelves of books documenting this village’s history, yet strangely enough, very little ever seems to have happened here…”
+	The librarian pauses, glancing toward the bookshelves.
+	Librarian Jace: “Most peculiar… But who am I to question the written word?”
+	Librarian Jace: “Anyway! Should you wish to stay and browse, I expect you to conduct yourself properly.”
+	Librarian Jace: “And above all else… PLEASE. REMAIN. QUIET.”
+	The librarian adjusts their glasses and returns to reading.
+	Librarian Jace: “Thank you. Now, where was I…?”
+else
+	Librarian Jace: “Shhh! Do keep your voice down! This is a library, not a tavern! People come here to learn, not to listen to your mindless ramblings!”
+	Librarian Jace: “Hmph… Although, now that I look at you, I don’t believe we’ve met before. You must be new around here.”
+	Librarian Jace: “Well, no matter. I am the village librarian, entrusted with preserving the history and knowledge of this quaint little town.”
+	Librarian Jace: “Quite fascinating, really. We have shelves upon shelves of books documenting this village’s history, yet strangely enough, very little ever seems to have happened here…”
+	The librarian pauses, glancing toward the bookshelves.
+	Librarian Jace: “Most peculiar… But who am I to question the written word?”
+	Librarian Jace: “Anyway! Should you wish to stay and browse, I expect you to conduct yourself properly.”
+	Librarian Jace: “And above all else… PLEASE. REMAIN. QUIET.”
+	The librarian adjusts their glasses and returns to reading.
+	Librarian Jace: “Thank you. Now, where was I…?”
+
+=> END

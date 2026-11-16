@@ -31,7 +31,7 @@ func start_mechanic(roll: int = 0) -> void:
 	if roll == 0:
 		roll = randi_range(1, 2)
 	var cast_name := "Ringtone" if roll == 1 else "Reverse Ringtone"
-	SignalHub.boss_cast_started.emit(cast_name, cast_time)
+	SignalHub.emit_boss_cast_started(cast_name, cast_time)
 	await get_tree().create_timer(cast_time, false).timeout
 	if cancelled:
 		return

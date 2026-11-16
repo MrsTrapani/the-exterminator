@@ -64,6 +64,9 @@
 [ext_resource type="PackedScene" uid="uid://kqdgnd2tcxwk" path="res://Assets/3D/Buildings/fruit_stall_filled.glb" id="63_ld8kh"]
 [ext_resource type="Script" uid="uid://dd7oc5g0xfjp4" path="res://Scripts/Shader/grass_exclusion.gd" id="70_grass_exclusion"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_mxsx2"]
+size = Vector3(31.90129, 4.7247314, 1)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_fve8m"]
 size = Vector2(150, 150)
 
@@ -123,13 +126,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.529429, -1.9073486e-06, 21
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1404657, -1.9073486e-06, 21.440985)
 
 [node name="_ruin_16" parent="Terrain/Entry" unique_id=154176658 instance=ExtResource("12_3v5ps")]
-transform = Transform3D(0.95507413, 0, -0.29636693, 0, 1, 0, 0.29636693, 0, 0.95507413, -6.7737164, -1.9073486e-06, 20.289793)
+transform = Transform3D(0.9925646, 0, -0.12171966, 0, 1, 0, 0.12171966, 0, 0.9925646, -6.072214, -1.9073486e-06, 21.016207)
 
 [node name="_ruin_17" parent="Terrain/Entry" unique_id=2138434551 instance=ExtResource("13_e8yef")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1404657, -1.0000019, 20.440985)
+transform = Transform3D(0.9840464, 0, 0.17791203, 0, 1, 0, -0.17791203, 0, 0.9840464, -5.4221673, -1.0000019, 21.052324)
 
 [node name="_ruin_18" parent="Terrain/Entry" unique_id=751066899 instance=ExtResource("13_e8yef")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1404657, -1.9073486e-06, 20.440985)
+transform = Transform3D(0.9840464, 0, 0.17791203, 0, 1, 0, -0.17791203, 0, 0.9840464, -6.4062138, -1.9073486e-06, 21.230236)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Terrain/Entry" unique_id=337274319]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Entry/StaticBody3D" unique_id=970469441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.297676, 1.8623657, 21.424953)
+shape = SubResource("BoxShape3D_mxsx2")
+
+[node name="_ruin_19" parent="Terrain/Entry" unique_id=992175894 instance=ExtResource("13_e8yef")]
+transform = Transform3D(0.9840464, 0, 0.17791203, 0, 1, 0, -0.17791203, 0, 0.9840464, -9.158613, -1.9073486e-06, 20.815994)
 
 [node name="Hills" type="Node3D" parent="Terrain" unique_id=1947762398]
 
@@ -269,7 +281,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7250922, 0, 4.1945286)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 8)
 
 [node name="fruit_stall_filled" parent="Building" unique_id=25988418 instance=ExtResource("63_ld8kh")]
-transform = Transform3D(0.6113571, 0, -1.36976, 0, 1.5000002, 0, 1.36976, 0, 0.6113571, -9.637024, 0, -11.8411255)
+transform = Transform3D(0.71325, 0, -1.5980533, 0, 1.75, 0, 1.5980533, 0, 0.71325, -9.637024, 0, -11.8411255)
 
 [node name="Road" type="Node3D" parent="." unique_id=1940334820]
 

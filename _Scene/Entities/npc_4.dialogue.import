@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://csmtxhv4dhjnq"
+path="res://.godot/imported/npc_4.dialogue-8de084cfe85d647395405ec845ac8754.tres"
+
+[deps]
+
+source_file="res://_Scene/Entities/npc_4.dialogue"
+dest_files=["res://.godot/imported/npc_4.dialogue-8de084cfe85d647395405ec845ac8754.tres"]
+
+[params]
+
+defaults=true

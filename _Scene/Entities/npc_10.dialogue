@@ -1,0 +1,29 @@
+~ start
+if GameState.boss_1_killed
+	Mariebelle: “Oh, dear me… Where could my little Lelouch have wandered off to? It’s already midday, and that boy still hasn’t come home for lunch…”
+	She sighs softly, looking down the village path.
+	Mariebelle: “Oh! Goodness, I didn’t see you standing there, dear!”
+	Mariebelle: “Wait a moment… I don’t believe we’ve met before. You must be new to our little village!”
+	Mariebelle: “How lovely! My name is Mariebelle. I’m just a mother, really… Though I suppose that title comes with more responsibilities than one can count! Ha ha!”
+	Mariebelle: “But at the end of the day, there’s nothing more important to me than knowing my little Lelouch is safe and sound.”
+	She glances toward the road once more.
+	Mariebelle: “Speaking of which… That boy of mine has yet to return for lunch! Always running about, getting himself into some sort of mischief…”
+	Mariebelle: “Oh! Would you be a dear and do me a small favor?”
+	Mariebelle: “If you happen to see a little boy named Lelouch playing around the village, could you please tell him his mother’s waiting at home with a warm meal?”
+	She smiles gratefully.
+	Mariebelle: “Thank you, dear. You’re very kind! Now, I do hope that food doesn’t get cold…”
+else
+	Mariebelle: “Oh, dear me… Where could my little Lelouch have wandered off to? It’s already midday, and that boy still hasn’t come home for lunch…”
+	She sighs softly, looking down the village path.
+	Mariebelle: “Oh! Goodness, I didn’t see you standing there, dear!”
+	Mariebelle: “Wait a moment… I don’t believe we’ve met before. You must be new to our little village!”
+	Mariebelle: “How lovely! My name is Mariebelle. I’m just a mother, really… Though I suppose that title comes with more responsibilities than one can count! Ha ha!”
+	Mariebelle: “But at the end of the day, there’s nothing more important to me than knowing my little Lelouch is safe and sound.”
+	She glances toward the road once more.
+	Mariebelle: “Speaking of which… That boy of mine has yet to return for lunch! Always running about, getting himself into some sort of mischief…”
+	Mariebelle: “Oh! Would you be a dear and do me a small favor?”
+	Mariebelle: “If you happen to see a little boy named Lelouch playing around the village, could you please tell him his mother’s waiting at home with a warm meal?”
+	She smiles gratefully.
+	Mariebelle: “Thank you, dear. You’re very kind! Now, I do hope that food doesn’t get cold…”
+
+=> END

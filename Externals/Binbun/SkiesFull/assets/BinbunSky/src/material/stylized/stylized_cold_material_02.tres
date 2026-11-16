@@ -43,9 +43,9 @@ seamless_blend_skirt = 0.2
 
 [resource]
 shader = ExtResource("1_tmsg5")
-shader_parameter/sky_day = Color(0.362523, 0.33802, 0.640399, 1)
-shader_parameter/horizon_day = Color(1, 0.3764706, 0.5764706, 1)
-shader_parameter/horizon_sunset = Color(0.7764706, 0.45882353, 0.2509804, 1)
+shader_parameter/sky_day = Color(0.5411765, 0.24313726, 0.8039216, 1)
+shader_parameter/horizon_day = Color(0.25490198, 0.10980392, 0.1254902, 1)
+shader_parameter/horizon_sunset = Color(0.56014854, 0.1480138, 0.49503684, 1)
 shader_parameter/sky_sunset = Color(0.196103, 0.201325, 0.342354, 1)
 shader_parameter/horizon_night = Color(0.0894836, 0.142402, 0.245961, 1)
 shader_parameter/sky_night = Color(0.0760561, 0.0934372, 0.146617, 1)

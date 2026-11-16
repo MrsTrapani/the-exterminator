@@ -22,8 +22,8 @@ var dot_remaining: float = 0.0
 var dot_tick_remaining: float = 0.0
 
 func _ready() -> void:
-	player.died.connect(stop_skills)
-	boss.died.connect(stop_skills)
+	SignalHub.player_died.connect(stop_skills)
+	SignalHub.boss_died.connect(stop_skills)
 
 func _input(event: InputEvent) -> void:
 	if event.is_echo():
@@ -125,6 +125,8 @@ func apply_skill(skill: SkillResource, index: int) -> void:
 	battle_ui.start_skill_cooldown(index)
 	match skill.skill_effect:
 		SkillResource.SkillEffect.DAMAGE:
+			if skill.skill_range == GameDictionary.AtkRange.MELEE:
+				player.play_melee_effect(skill.resource_path == "res://Scripts/Resources/Skills/melee_2.tres")
 			boss.take_damage(skill.skill_damage * damage_multiplier)
 		SkillResource.SkillEffect.DAMAGE_OVER_TIME:
 			dot_skill = skill
@@ -152,6 +154,7 @@ func cancel_cast(show_message: bool = true) -> void:
 
 func stop_skills() -> void:
 	cancel_cast(false)
+	player.stop_melee_effect()
 	buff_remaining = 0.0
 	damage_multiplier = 1.0
 	dot_remaining = 0.0

@@ -5,7 +5,6 @@ extends CharacterBody3D
 @export var balloon_scene: PackedScene
 @onready var interact_area: Area3D = $InteractArea
 @onready var interact_prompt: Sprite3D = $InteractPrompt
-@onready var sprite: AnimatedSprite3D = $AnimatedSprite3D
 
 var player: Node3D
 var dialogue_balloon: Node
@@ -14,7 +13,6 @@ var talking: bool = false
 
 func _ready() -> void:
 	interact_prompt.hide()
-	sprite.play("Idle_F")
 	interact_area.body_entered.connect(player_entered)
 	interact_area.body_exited.connect(player_exited)
 

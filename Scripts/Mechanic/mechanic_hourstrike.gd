@@ -59,7 +59,7 @@ func start_mechanic(is_hard_mode: bool = false, ring_roll: int = 0) -> void:
 	if is_hard_mode:
 		cast_name = "Ringing Hour Strike" if ring_roll == 1 else "Reversed Ringing Hour Strike"
 	var duration := combo_cast_time if is_hard_mode else cast_time
-	SignalHub.boss_cast_started.emit(cast_name, duration)
+	SignalHub.emit_boss_cast_started(cast_name, duration)
 	await get_tree().create_timer(duration, false).timeout
 	if cancelled:
 		return

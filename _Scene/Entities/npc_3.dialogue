@@ -1,5 +1,29 @@
 ~ start
-Villager: Who are you, mister? Have you come to help us?
-Villager: Mom told me not to talk with strangers... but you seem okay.
-Villager: I hope you can make her smile again.
+if GameState.boss_1_killed
+	Child: Mum's smiling again! You really did it!
+	Child: She says the others will be so pleased. Who are the others?
+else
+	Axel the Blacksmith: “Getting a little too hot for you now, isn’t it…? Heh, that’s what I thought…”
+	Axel smirks while inspecting a glowing blade.
+	Axel the Blacksmith: “OH! Bloody hell! Who are you?! How long have you been standing there?!”
+	Axel the Blacksmith: “Wait… You didn’t happen to hear what I was saying just now, did you?”
+	He clears his throat awkwardly.
+	Axel the Blacksmith: “Ah, never mind! You heard nothing! I was just… inspecting my swords! Yes, that’s right. Very important business!”
+	Axel the Blacksmith: “Anyway! Name’s Axel. I’m the village blacksmith, and before you say anything, YES, I’m well aware of the irony.”
+	Axel the Blacksmith: “Axel. The blacksmith. Hilarious, I know.”
+	Axel the Blacksmith: “Family tradition, you see! My father’s name was Sword, his father’s name was Arrow, and his father… well, let’s just say I’m grateful I ended up with something that sounds like an actual name!”
+	He folds his arms proudly.
+	Axel the Blacksmith: “Now then! Looking for a blade, are you? You’ve come to the right place!”
+	Axel the Blacksmith: “I forge the finest swords in the land! Every blade crafted by these hands is a masterpiece, each with its own name, its own story, and some would even say… its own personality.”
+	Axel glances toward the sword resting beside his anvil.
+	Axel the Blacksmith: “Though that’s just a figure of speech, of course! Swords don’t talk! Ha ha… ha…”
+	He quickly turns back toward the forge.
+	Axel the Blacksmith: “RIGHT! Well, if you’re not here to purchase a weapon, I’ve got work to do! Can’t leave these blades sitting in the heat all day, or I’ll ruin the temper!”
+	Axel the Blacksmith: “Oh, and one last thing, lad…”
+	He points a soot-covered finger toward you.
+	Axel the Blacksmith: “A blade is only as strong as the one who wields it! So train hard, keep your edge sharp, and for the love of the forge, DON’T go ruining my craftsmanship!”
+	Axel returns to his anvil, muttering under his breath.
+	Axel the Blacksmith: “Now then… Where were we, my beautiful… er, blade?”
+	Axel the Blacksmith: “OI! YOU’RE STILL HERE?! OFF WITH YOU!”
+
 => END

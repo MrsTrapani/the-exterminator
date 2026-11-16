@@ -1,0 +1,21 @@
+~ start
+if GameState.boss_1_killed
+	Old Lady Claire: “Oh, hello there, deary! I don’t believe I’ve seen your face around here before. You must be new!”
+	Old Lady Claire: “Well, welcome, welcome! It’s always lovely to see a fresh face in our little village.”
+	Old Lady Claire: “It’s a quiet place, you know. The kind where nothing much ever seems to happen…”
+	Old Lady Claire: “But, deary, a word of advice from an old woman…”
+	She leans in slightly, lowering her voice.
+	Old Lady Claire: “Not everything here is quite as it seems.”
+	She smiles warmly.
+	Old Lady Claire: “Oh, but don’t let an old woman’s ramblings trouble you! Do enjoy your stay, dear!”
+else
+	Old Lady Claire: “Oh, hello there, deary! I don’t believe I’ve seen your face around here before. You must be new!”
+	Old Lady Claire: “Well, welcome, welcome! It’s always lovely to see a fresh face in our little village.”
+	Old Lady Claire: “It’s a quiet place, you know. The kind where nothing much ever seems to happen…”
+	Old Lady Claire: “But, deary, a word of advice from an old woman…”
+	She leans in slightly, lowering her voice.
+	Old Lady Claire: “Not everything here is quite as it seems.”
+	She smiles warmly.
+	Old Lady Claire: “Oh, but don’t let an old woman’s ramblings trouble you! Do enjoy your stay, dear!”
+
+=> END

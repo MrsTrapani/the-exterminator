@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkillResource" format=3 uid="uid://cajqe33brelka"]
 
 [ext_resource type="Script" uid="uid://v2f352072rk5" path="res://Scripts/Resources/skill_resource.gd" id="1_fgy4a"]
-[ext_resource type="Texture2D" uid="uid://v57dh0y5xfxx" path="res://Assets/2D/Icons/Skills/Placeholder/42.png" id="2_xbumn"]
+[ext_resource type="Texture2D" uid="uid://ccx46u2drm33u" path="res://Assets/2D/Icons/Skills/hellfire.png" id="2_xbumn"]
 
 [resource]
 script = ExtResource("1_fgy4a")

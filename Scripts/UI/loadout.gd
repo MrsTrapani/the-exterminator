@@ -1,6 +1,6 @@
 extends Control
 
-signal loadout_confirmed
+
 
 @onready var proceed_button: TextureButton = $ProceedButton
 @onready var skill_name: Label = $LoadoutBG/VBoxContainer2/SkillName
@@ -30,7 +30,7 @@ func confirm_loadout() -> void:
 		return
 	proceed_button.disabled = true
 	GameState.skill_selected = GameState.skills.size()
-	loadout_confirmed.emit()
+	SignalHub.emit_loadout_confirmed()
 
 func update_button(_skill_resource: SkillResource = null) -> void:
 	if GameState.skills.size() < 4:

@@ -20,11 +20,12 @@ func player_entered(body: Node3D) -> void:
 
 
 func player_exited(body: Node3D) -> void:
-	if body.is_in_group("player"):
+	if body == player:
+		player = null
 		interact_prompt.hide()
 
-func _input(event: InputEvent) -> void:
-	if player != null and not interacted and event.is_action_pressed("interact"):
+func _unhandled_input(event: InputEvent) -> void:
+	if is_instance_valid(player) and player.can_move and interact_area.overlaps_body(player) and not interacted and event.is_action_pressed("interact"):
 		player.stop_camera_rotation()
 		player.can_move = false
 		interacted = true

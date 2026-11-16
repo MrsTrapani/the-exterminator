@@ -43,48 +43,48 @@ _subresources={
 "materials": {
 "t_world_512": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Material/M_Decor.tres",
-"use_external/path": "uid://cry8erkfiqvay"
+"use_external/fallback_path": "res://Material/M_World.tres",
+"use_external/path": "uid://bd3j5cc8mdjca"
 },
 "t_world_512.001": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Material/M_Decor.tres",
-"use_external/path": "uid://cry8erkfiqvay"
+"use_external/fallback_path": "res://Material/M_World.tres",
+"use_external/path": "uid://bd3j5cc8mdjca"
 },
 "t_world_512.002": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Material/M_Decor.tres",
-"use_external/path": "uid://cry8erkfiqvay"
+"use_external/fallback_path": "res://Material/M_World.tres",
+"use_external/path": "uid://bd3j5cc8mdjca"
 },
 "t_world_512.003": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Material/M_Decor.tres",
-"use_external/path": "uid://cry8erkfiqvay"
+"use_external/fallback_path": "res://Material/M_World.tres",
+"use_external/path": "uid://bd3j5cc8mdjca"
 },
 "t_world_512.004": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Material/M_Decor.tres",
-"use_external/path": "uid://cry8erkfiqvay"
+"use_external/fallback_path": "res://Material/M_World.tres",
+"use_external/path": "uid://bd3j5cc8mdjca"
 },
 "t_world_512.005": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Material/M_Decor.tres",
-"use_external/path": "uid://cry8erkfiqvay"
+"use_external/fallback_path": "res://Material/M_World.tres",
+"use_external/path": "uid://bd3j5cc8mdjca"
 },
 "t_world_512.006": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Material/M_Decor.tres",
-"use_external/path": "uid://cry8erkfiqvay"
+"use_external/fallback_path": "res://Material/M_World.tres",
+"use_external/path": "uid://bd3j5cc8mdjca"
 },
 "t_world_512.007": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Material/M_Decor.tres",
-"use_external/path": "uid://cry8erkfiqvay"
+"use_external/fallback_path": "res://Material/M_World.tres",
+"use_external/path": "uid://bd3j5cc8mdjca"
 },
 "t_world_512.008": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Material/M_Decor.tres",
-"use_external/path": "uid://cry8erkfiqvay"
+"use_external/fallback_path": "res://Material/M_World.tres",
+"use_external/path": "uid://bd3j5cc8mdjca"
 }
 },
 "nodes": {

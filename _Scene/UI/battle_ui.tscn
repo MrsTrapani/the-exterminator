@@ -376,7 +376,7 @@ theme_override_colors/font_outline_color = Color(1, 1, 1, 0.4509804)
 theme_override_fonts/font = ExtResource("9_60ht8")
 theme_override_font_sizes/font_size = 40
 text = "
-[Game Name] is designed to be challenging.
+Shifting Reverie is designed to be challenging.
 
 This is a pattern-recognition battle.
 Learn the mechanic, recognise the tell, and plan your movement accordingly.

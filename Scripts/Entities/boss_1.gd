@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
-signal health_changed
-signal died
+
+
 
 @export var max_health: float = 20000.0
 var current_health: float
@@ -74,7 +74,13 @@ func play_cast_anim(_cast_name: String, duration: float) -> void:
 		return
 	animated_sprite_3d.play("cast")
 	await get_tree().create_timer(duration, false).timeout
-	animated_sprite_3d.play("idle")
+	if not is_dead:
+		animated_sprite_3d.play("idle")
+
+func play_death_anim() -> void:
+	damage_flash_remaining = 0.0
+	animated_sprite_3d.modulate = normal_modulate
+	animated_sprite_3d.play("dead")
 
 func take_damage(amount: float) -> void:
 	if is_dead or amount <= 0.0:
@@ -82,10 +88,10 @@ func take_damage(amount: float) -> void:
 	current_health = maxf(0.0, current_health - amount)
 	animated_sprite_3d.modulate = Color(1.0, 0.2, 0.2, normal_modulate.a)
 	damage_flash_remaining = 0.2
-	health_changed.emit()
+	SignalHub.emit_boss_health_changed()
 	if current_health == 0.0:
 		is_dead = true
 		is_selected = false
 		can_rotate = false
 		rotation_indicator.hide()
-		died.emit()
+		SignalHub.emit_boss_died()

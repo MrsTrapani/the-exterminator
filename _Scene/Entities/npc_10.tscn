@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://c8jh1jqugwb8t"]
 
 [ext_resource type="PackedScene" uid="uid://c3f5k6746lv43" path="res://_Scene/Entities/npc_1.tscn" id="1_hxjcl"]
+[ext_resource type="Resource" uid="uid://cnwlyf4efrg36" path="res://_Scene/Entities/npc_10.dialogue" id="2_dialogue"]
+[ext_resource type="Texture2D" uid="uid://dx0dboch3l6pl" path="res://Assets/2D/Entities/Villagers/npc_mother.png" id="3_gdpwy"]
 
 [node name="NPC_10" unique_id=394437078 instance=ExtResource("1_hxjcl")]
+dialogue = ExtResource("2_dialogue")
+
+[node name="Sprite3D" parent="." index="0" unique_id=1955406700]
+texture = ExtResource("3_gdpwy")

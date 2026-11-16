@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cg08ixvk7u5oe"
+path="res://.godot/imported/npc_9.dialogue-23874c95556eb1a885f81cf68fe5a768.tres"
+
+[deps]
+
+source_file="res://_Scene/Entities/npc_9.dialogue"
+dest_files=["res://.godot/imported/npc_9.dialogue-23874c95556eb1a885f81cf68fe5a768.tres"]
+
+[params]
+
+defaults=true

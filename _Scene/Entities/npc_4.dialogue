@@ -1,0 +1,41 @@
+~ start
+if GameState.boss_1_killed
+	Bach the Baker: “Bake, bake, bake! That’s what I do all day! Knead the dough, let it rise, pop it in the oven, and bake away! Oh, how I love to bake! Ha ha ha!”
+	Bach hums cheerfully while dusting flour from his hands.
+	Bach the Baker: “Oh! Goodness gracious! I didn’t see you standing there! I was just reminiscing about baking… Again! Ha ha!”
+	Bach the Baker: “Where are my manners? The name’s Bach! And if the flour-covered apron didn’t give it away, I’m this village’s baker!”
+	Bach the Baker: “Bread, pastries, pies, you name it! If it goes in an oven, chances are I’ve baked it!”
+	Bach the Baker: “I’ve been baking for this village for as long as I can remember. And let me tell you, our bread is unlike anything you’ll find in those other towns!”
+	Bach leans forward with a proud grin.
+	Bach the Baker: “You see, I’ve got a little secret ingredient! Well, not so much an ingredient as an old friend…”
+	Bach the Baker: “Meet Sou! My very own sourdough starter! We’ve been feeding the good folk of this village for years, haven’t we, Sou?”
+	He affectionately pats a bubbling jar of sourdough starter.
+	Bach the Baker: “Some folks even swear my bread works miracles! Say it gives ’em a little extra strength, puts a spring in their step, and keeps ’em going all day!”
+	Bach the Baker: “Ha ha! Personally, I think it’s just the love I knead into every loaf!”
+	Bach chuckles at his own joke.
+	Bach the Baker: “Anyway! If your stomach ever starts rumbling, you know where to find me!”
+	Bach the Baker: “And if you’re interested in baking yourself, do stop by for a chat! I’ve got shelves upon shelves of recipes in my own little library. Always happy to share a bit of baking wisdom!”
+	He turns back toward the oven.
+	Bach the Baker: “Now, if you’ll excuse me, I’ve got a batch that needs tending!”
+	Bach the Baker: “Remember, my friend! Life’s what you bake of it! Ha ha ha!”
+else
+	Bach the Baker: “Bake, bake, bake! That’s what I do all day! Knead the dough, let it rise, pop it in the oven, and bake away! Oh, how I love to bake! Ha ha ha!”
+	Bach hums cheerfully while dusting flour from his hands.
+	Bach the Baker: “Oh! Goodness gracious! I didn’t see you standing there! I was just reminiscing about baking… Again! Ha ha!”
+	Bach the Baker: “Where are my manners? The name’s Bach! And if the flour-covered apron didn’t give it away, I’m this village’s baker!”
+	Bach the Baker: “Bread, pastries, pies, you name it! If it goes in an oven, chances are I’ve baked it!”
+	Bach the Baker: “I’ve been baking for this village for as long as I can remember. And let me tell you, our bread is unlike anything you’ll find in those other towns!”
+	Bach leans forward with a proud grin.
+	Bach the Baker: “You see, I’ve got a little secret ingredient! Well, not so much an ingredient as an old friend…”
+	Bach the Baker: “Meet Sou! My very own sourdough starter! We’ve been feeding the good folk of this village for years, haven’t we, Sou?”
+	He affectionately pats a bubbling jar of sourdough starter.
+	Bach the Baker: “Some folks even swear my bread works miracles! Say it gives ’em a little extra strength, puts a spring in their step, and keeps ’em going all day!”
+	Bach the Baker: “Ha ha! Personally, I think it’s just the love I knead into every loaf!”
+	Bach chuckles at his own joke.
+	Bach the Baker: “Anyway! If your stomach ever starts rumbling, you know where to find me!”
+	Bach the Baker: “And if you’re interested in baking yourself, do stop by for a chat! I’ve got shelves upon shelves of recipes in my own little library. Always happy to share a bit of baking wisdom!”
+	He turns back toward the oven.
+	Bach the Baker: “Now, if you’ll excuse me, I’ve got a batch that needs tending!”
+	Bach the Baker: “Remember, my friend! Life’s what you bake of it! Ha ha ha!”
+
+=> END

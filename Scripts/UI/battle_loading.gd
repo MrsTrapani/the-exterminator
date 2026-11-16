@@ -58,7 +58,7 @@ func _ready() -> void:
 	get_tree().current_scene = arena
 	queue_free()
 	GameState.is_loading = false
-	GameState.battle_loading_finished.emit()
+	SignalHub.emit_battle_loading_finished()
 
 func draw_frame() -> void:
 	await get_tree().process_frame

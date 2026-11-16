@@ -14,6 +14,11 @@
 [ext_resource type="Texture2D" uid="uid://7jdq6m3umbgk" path="res://Assets/2D/Entities/Boss_1/cast_5.png" id="6_7iena"]
 [ext_resource type="Texture2D" uid="uid://ogjvroe7d2jj" path="res://Assets/2D/Entities/Boss_1/idle_6.png" id="7_7o5bu"]
 [ext_resource type="Texture2D" uid="uid://d3yqrp8pd484r" path="res://Assets/2D/Entities/Boss_1/cast_6.png" id="7_w7137"]
+[ext_resource type="Texture2D" uid="uid://t351rqovdnbj" path="res://Assets/2D/Entities/Boss_1/dead_1.png" id="8_w7137"]
+[ext_resource type="Texture2D" uid="uid://db6h1re6yn4ub" path="res://Assets/2D/Entities/Boss_1/dead_2.png" id="9_uofmo"]
+[ext_resource type="Texture2D" uid="uid://bdn68hhmxbry1" path="res://Assets/2D/Entities/Boss_1/dead_3.png" id="10_lnbxq"]
+[ext_resource type="Texture2D" uid="uid://oofvbx8ygjq6" path="res://Assets/2D/Entities/Boss_1/dead_4.png" id="11_qh1lv"]
+[ext_resource type="Texture2D" uid="uid://b0yl6t0m5sjd4" path="res://Assets/2D/Entities/Boss_1/dead_5.png" id="12_n60h5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mxsx2"]
 animations = [{
@@ -59,6 +64,26 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("8_w7137")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_uofmo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_lnbxq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_qh1lv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_n60h5")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("2_12fxg")
 }, {
 "duration": 1.0,
@@ -96,14 +121,16 @@ height = 1.0
 process_priority = 1
 input_ray_pickable = false
 script = ExtResource("1_vik2e")
+max_health = 18000.0
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1738729019]
 process_priority = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07097101, 1.8489742, 0)
 billboard = 2
 sprite_frames = SubResource("SpriteFrames_mxsx2")
-animation = &"idle"
-frame_progress = 0.25174284
+animation = &"dead"
+frame = 4
+frame_progress = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=793039375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5063076, 0)

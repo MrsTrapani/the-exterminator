@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
-signal health_changed
-signal died
+
+
 
 @export var move_speed: float = 5.0
 @export var acceleration: float = 40.0
@@ -24,6 +24,7 @@ var previous_mouse_mode: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
 var can_move: bool = true
 var is_dead: bool = false
 var is_casting: bool = false
+var is_attacking: bool = false
 var dash_remaining: float = 0.0
 var dash_direction: Vector3 = Vector3.ZERO
 var dash_speed: float = 20.0
@@ -31,21 +32,25 @@ var dash_speed: float = 20.0
 
 func _ready() -> void:
 	current_health = max_health
+	sprite.animation_finished.connect(_on_attack_animation_finished)
+	stop_melee_effect()
 	sprite.play("Idle_F")
+	if get_tree().root.has_node("BattleFade"):
+		can_move = false
 
 
 func take_damage(amount: float) -> void:
 	if is_dead or amount <= 0.0:
 		return
 	current_health = maxf(0.0, current_health - amount)
-	health_changed.emit()
+	SignalHub.emit_player_health_changed()
 	if current_health <= 0.0:
 		is_dead = true
 		can_move = false
 		velocity = Vector3.ZERO
 		dash_remaining = 0.0
 		stop_camera_rotation()
-		died.emit()
+		SignalHub.emit_player_died()
 
 
 func _process(_delta: float) -> void:
@@ -100,7 +105,7 @@ func dash(distance: float) -> void:
 
 
 func update_animation(input_dir: Vector2) -> void:
-	if is_casting:
+	if is_casting or is_attacking:
 		return
 	if absf(input_dir.x) > absf(input_dir.y):
 		if input_dir.x > 0.0:
@@ -120,8 +125,26 @@ func update_animation(input_dir: Vector2) -> void:
 	sprite.play(animation)
 
 func play_cast_anim() -> void:
+	stop_melee_effect()
 	is_casting = true
 	sprite.play("Cast_F")
+
+func play_melee_effect(is_heavy: bool = false) -> void:
+	stop_melee_effect()
+	is_attacking = true
+	sprite.stop()
+	sprite.play("Smash_F" if is_heavy else "Sword_F")
+
+func stop_melee_effect() -> void:
+	is_attacking = false
+	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	if not can_move:
+		input_dir = Vector2.ZERO
+	update_animation(input_dir)
+
+func _on_attack_animation_finished() -> void:
+	if is_attacking and (sprite.animation == &"Sword_F" or sprite.animation == &"Smash_F"):
+		stop_melee_effect()
 
 func stop_cast_anim() -> void:
 	is_casting = false

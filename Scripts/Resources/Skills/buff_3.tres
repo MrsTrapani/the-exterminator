@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkillResource" format=3 uid="uid://u848e6vq5qp6"]
 
 [ext_resource type="Script" uid="uid://v2f352072rk5" path="res://Scripts/Resources/skill_resource.gd" id="1_8i6rh"]
-[ext_resource type="Texture2D" uid="uid://b5i83ki0yptqr" path="res://Assets/2D/Icons/Skills/Placeholder/38.png" id="2_svjxx"]
+[ext_resource type="Texture2D" uid="uid://isjggp14bp5f" path="res://Assets/2D/Icons/Skills/attuned.png" id="2_svjxx"]
 
 [resource]
 script = ExtResource("1_8i6rh")
@@ -10,8 +10,6 @@ skill_icon = ExtResource("2_svjxx")
 skill_description = "Instantly increase all skill damage by 25% for 5 seconds. Reapplying refreshes the duration instead of stacking."
 skill_cooldown = 10
 skill_range = 2
-skill_damage = 0
-cast_time = 0
 skill_effect = 4
 effect_duration = 5
 damage_multiplier = 1.25

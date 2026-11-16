@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d3m5io5nfaxc7"]
 
 [ext_resource type="Script" uid="uid://cwix7ei6q4at0" path="res://Assets/2D/UI/Speech/balloon.gd" id="1_36de5"]
-[ext_resource type="Texture2D" uid="uid://c7k6xbovnjod2" path="res://Assets/2D/UI/Speech/Cartoon RPG UI_Window - Popup.png" id="2_5ojcl"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://Externals/DialogueManager/nodes/dialogue_label/dialogue_label.tscn" id="2_a8ve6"]
+[ext_resource type="Texture2D" uid="uid://brtlqv1vqfcvs" path="res://Assets/2D/UI/Speech/speech_bubble_1.png" id="2_a47ds"]
 [ext_resource type="FontFile" uid="uid://dw21cnk7vpkf" path="res://Assets/Font/BorderWall.otf" id="3_a47ds"]
 [ext_resource type="Texture2D" uid="uid://cjalc6e8mbn7m" path="res://Assets/2D/Icons/Inputs/UI_Input_Keyboard_E.png" id="5_a47ds"]
 
@@ -56,14 +56,16 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -360.0
-offset_top = -400.0
-offset_right = 360.0
+offset_left = -586.4657
+offset_top = -352.0
+offset_right = 586.4657
 grow_horizontal = 2
 grow_vertical = 0
 scale = Vector2(0.8, 0.8)
 pivot_offset_ratio = Vector2(0.5, 0.5)
-texture = ExtResource("2_5ojcl")
+texture = ExtResource("2_a47ds")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="CharacterLabel" type="RichTextLabel" parent="Balloon" unique_id=736541666]
 unique_name_in_owner = true
@@ -72,10 +74,13 @@ custom_maximum_size = Vector2(600, -1)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 61.0
-offset_bottom = 84.0
+offset_left = 81.25003
+offset_top = 48.281265
+offset_right = -596.25
+offset_bottom = 112.281265
 grow_horizontal = 2
 mouse_filter = 1
+theme_override_colors/default_color = Color(0.12156863, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("3_a47ds")
 theme_override_font_sizes/normal_font_size = 50
 bbcode_enabled = true
@@ -85,20 +90,21 @@ scroll_active = false
 
 [node name="DialogueLabel" parent="Balloon" unique_id=1301798052 instance=ExtResource("2_a8ve6")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(600, 200)
-custom_maximum_size = Vector2(600, 200)
+custom_minimum_size = Vector2(1000, 200)
+custom_maximum_size = Vector2(1000, 200)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -300.0
+offset_left = -556.25
 offset_top = -70.0
-offset_right = 300.0
+offset_right = 543.75
 offset_bottom = 130.0
 grow_vertical = 2
 size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.39127412, 0.15831909, 0, 1)
 theme_override_fonts/normal_font = ExtResource("3_a47ds")
 theme_override_font_sizes/normal_font_size = 40
 text = "Dialogue..."
@@ -124,5 +130,5 @@ libraries/ = SubResource("AnimationLibrary_1337t")
 autoplay = &"progress"
 
 [node name="UiInputKeyboardE" type="Sprite2D" parent="Balloon" unique_id=1872236114]
-position = Vector2(678, 348)
+position = Vector2(1138.9658, 329.53122)
 texture = ExtResource("5_a47ds")

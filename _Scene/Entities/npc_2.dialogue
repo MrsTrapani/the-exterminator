@@ -1,5 +1,45 @@
 ~ start
-Villager: Well, aren't you a sight for sore eyes? 
-Villager: Finally... perhaps we may finally be able to sleep easy.
-Villager: I hope you'll be able to help us.
+if GameState.boss_1_killed
+	Zariel the Alchemist: “Well, well, well! Look what the cat dragged in!”
+	Zariel squints at you suspiciously.
+	Zariel the Alchemist: “No, seriously… Did you follow my cat here? That little rascal’s always bringing home the strangest things! Hehehe!”
+	Zariel the Alchemist: “Ah, where are my manners? The name’s Zariel, and alchemy is my game! Hehehe!”
+	Zariel the Alchemist: “Turning silver into gold, brewing mysterious concoctions, perhaps even creating a Philosopher’s Stone or two… Oh, the possibilities are endless!”
+	Zariel pauses, glancing around nervously.
+	Zariel the Alchemist: “Though, unfortunately, the village council has deemed such practices… how shall I put it… illegal.”
+	Zariel the Alchemist: “Pfft! No appreciation for the finer sciences, I tell you!”
+	Zariel the Alchemist: “So now I’m merely the village’s humble medicine maker. Healing tonics, herbal remedies, the occasional cure for an upset stomach… How terribly exciting.”
+	Zariel leans closer, lowering their voice to a whisper.
+	Zariel the Alchemist: “Pssst! Between you and me, though… I haven’t entirely abandoned my old experiments.”
+	Zariel the Alchemist: “If you happen to stumble across any rare monster parts on your travels, bring them to me! With the right ingredients and a dash of alchemical brilliance, I might just brew something that enhances your abilities!”
+	Zariel the Alchemist: “Stronger muscles, sharper senses, perhaps even a little magical resistance! Hehehe! The possibilities are positively intoxicating!”
+	Zariel grins mischievously.
+	Zariel the Alchemist: “Anyway, just a little potion for thought! Hehehe!”
+	Zariel the Alchemist: “Oh! And one last thing…”
+	Zariel looks over both shoulders.
+	Zariel the Alchemist: “If anyone asks where you got those special potions…”
+	Zariel the Alchemist: “You. Never. Met. Me.”
+	Zariel the Alchemist: “Hehehe! Now, off you go! I’ve got experiments to conduct… I mean, medicines to prepare!”
+else
+	Zariel the Alchemist: “Well, well, well! Look what the cat dragged in!”
+	Zariel squints at you suspiciously.
+	Zariel the Alchemist: “No, seriously… Did you follow my cat here? That little rascal’s always bringing home the strangest things! Hehehe!”
+	Zariel the Alchemist: “Ah, where are my manners? The name’s Zariel, and alchemy is my game! Hehehe!”
+	Zariel the Alchemist: “Turning silver into gold, brewing mysterious concoctions, perhaps even creating a Philosopher’s Stone or two… Oh, the possibilities are endless!”
+	Zariel pauses, glancing around nervously.
+	Zariel the Alchemist: “Though, unfortunately, the village council has deemed such practices… how shall I put it… illegal.”
+	Zariel the Alchemist: “Pfft! No appreciation for the finer sciences, I tell you!”
+	Zariel the Alchemist: “So now I’m merely the village’s humble medicine maker. Healing tonics, herbal remedies, the occasional cure for an upset stomach… How terribly exciting.”
+	Zariel leans closer, lowering their voice to a whisper.
+	Zariel the Alchemist: “Pssst! Between you and me, though… I haven’t entirely abandoned my old experiments.”
+	Zariel the Alchemist: “If you happen to stumble across any rare monster parts on your travels, bring them to me! With the right ingredients and a dash of alchemical brilliance, I might just brew something that enhances your abilities!”
+	Zariel the Alchemist: “Stronger muscles, sharper senses, perhaps even a little magical resistance! Hehehe! The possibilities are positively intoxicating!”
+	Zariel grins mischievously.
+	Zariel the Alchemist: “Anyway, just a little potion for thought! Hehehe!”
+	Zariel the Alchemist: “Oh! And one last thing…”
+	Zariel looks over both shoulders.
+	Zariel the Alchemist: “If anyone asks where you got those special potions…”
+	Zariel the Alchemist: “You. Never. Met. Me.”
+	Zariel the Alchemist: “Hehehe! Now, off you go! I’ve got experiments to conduct… I mean, medicines to prepare!”
+
 => END

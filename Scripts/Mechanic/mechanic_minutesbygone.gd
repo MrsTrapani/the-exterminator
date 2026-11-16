@@ -19,7 +19,7 @@ func start_mechanic(is_hard_mode: bool = false) -> void:
 	is_running = true
 	cancelled = false
 	var cast_name := "Overclock" if is_hard_mode else "Minutes Bygone"
-	SignalHub.boss_cast_started.emit(cast_name, cast_time)
+	SignalHub.emit_boss_cast_started(cast_name, cast_time)
 	await get_tree().create_timer(cast_time, false).timeout
 	if cancelled:
 		return

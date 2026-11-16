@@ -74,7 +74,7 @@ func start_mechanic(is_hard_mode: bool = false, is_midnight: bool = false, varia
 	if is_hard_mode or is_midnight:
 		minutes_bygone.speed_up_rotation()
 	var duration := combo_cast_time if is_hard_mode or is_midnight else cast_time
-	SignalHub.boss_cast_started.emit(cast_name, duration)
+	SignalHub.emit_boss_cast_started(cast_name, duration)
 	await get_tree().create_timer(duration, false).timeout
 	if cancelled:
 		return

@@ -39,6 +39,7 @@ var cooldowns: Array[float] = [0.0, 0.0, 0.0, 0.0]
 
 var battle_started: bool = false
 var boss_cast_tween: Tween
+var speech_number: int = 0
 
 func _ready() -> void:
 	boss_speech.hide()
@@ -47,7 +48,7 @@ func _ready() -> void:
 	cast_bar.step = 0.0
 	boss_hp_bar.max_value = boss.max_health
 	boss_hp_bar.value = boss.current_health
-	boss.health_changed.connect(update_boss_health)
+	SignalHub.boss_health_changed.connect(update_boss_health)
 	boss_cast_bar.hide()
 	boss_cast_label.hide()
 	cast_bar_label.hide()
@@ -58,8 +59,8 @@ func _ready() -> void:
 	
 	hp_bar.max_value = player.max_health
 	hp_bar.value = player.current_health
-	player.health_changed.connect(update_health)
-	player.died.connect(player_died)
+	SignalHub.player_health_changed.connect(update_health)
+	SignalHub.player_died.connect(player_died)
 	game_over.hide()
 
 	for label in cd_labels:
@@ -180,10 +181,21 @@ func _on_proceed_button_pressed() -> void:
 	tutorial.hide()
 	GameState.boss_1_tutorial_seen = true
 	player.can_move = true
+	if GameState.boss_1_tutorial_seen:
+		show_boss_speech("They can send as many spellblades as they want. IT WILL NEVER WORK!")
 
 func show_boss_speech(dialogue: String) -> void:
+	speech_number += 1
+	var current_speech := speech_number
 	boss_speech.show()
 	boss_text.text = dialogue
-	await get_tree().create_timer(5.0).timeout
+	await get_tree().create_timer(5.0, false).timeout
+	if current_speech != speech_number:
+		return
+	boss_speech.hide()
+	boss_text.text = ""
+
+func stop_boss_speech() -> void:
+	speech_number += 1
 	boss_speech.hide()
 	boss_text.text = ""

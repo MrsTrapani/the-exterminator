@@ -33,8 +33,8 @@ var is_busy: bool = false
 var has_started: bool = false
 
 func _ready() -> void:
-	player.died.connect(stop_battle)
-	boss.died.connect(stop_battle)
+	SignalHub.player_died.connect(stop_battle)
+	SignalHub.boss_died.connect(stop_battle)
 	death_zone.body_entered.connect(player_fell)
 	read_battle()
 
@@ -118,7 +118,7 @@ func play_mechanic(mechanic_name: String) -> void:
 			await quarter_chime.start_mechanic(true, true, -1, 2)
 		"FinalChime":
 			battle_ui.show_boss_speech(finalchime_dialogue)
-			SignalHub.boss_cast_started.emit("Final Chime", 10.0)
+			SignalHub.emit_boss_cast_started("Final Chime", 10.0)
 			await get_tree().create_timer(10.0, false).timeout
 			if battle_started and not player.is_dead and not boss.is_dead:
 				player.take_damage(player.max_health)

@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://ga131rxigec3"]
 
 [ext_resource type="PackedScene" uid="uid://dheey1jkj5xue" path="res://_Scene/Entities/npc_2.tscn" id="1_h254k"]
+[ext_resource type="Resource" uid="uid://divvvaxdeaksm" path="res://_Scene/Entities/npc_3.dialogue" id="2_dialogue"]
+[ext_resource type="Texture2D" uid="uid://3usiae8tlras" path="res://Assets/2D/Entities/Villagers/npc_blacksmith.png" id="3_iagus"]
 
 [node name="NPC_3" unique_id=394437078 instance=ExtResource("1_h254k")]
+dialogue = ExtResource("2_dialogue")
+
+[node name="Sprite3D" parent="." index="0" unique_id=1955406700]
+texture = ExtResource("3_iagus")

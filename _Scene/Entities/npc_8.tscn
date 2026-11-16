@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://hkbjxx1fnhrv"]
 
 [ext_resource type="PackedScene" uid="uid://c3f5k6746lv43" path="res://_Scene/Entities/npc_1.tscn" id="1_vjo6d"]
+[ext_resource type="Resource" uid="uid://cpymh6en08jlx" path="res://_Scene/Entities/npc_8.dialogue" id="2_dialogue"]
+[ext_resource type="Texture2D" uid="uid://o7ndxg3xgtcr" path="res://Assets/2D/Entities/Villagers/npc_librarian.png" id="3_2302k"]
 
 [node name="NPC_8" unique_id=394437078 instance=ExtResource("1_vjo6d")]
+dialogue = ExtResource("2_dialogue")
+
+[node name="Sprite3D" parent="." index="0" unique_id=1955406700]
+texture = ExtResource("3_2302k")

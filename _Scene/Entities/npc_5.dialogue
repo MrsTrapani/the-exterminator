@@ -1,0 +1,39 @@
+~ start
+if GameState.boss_1_killed
+	Lelouch: “AHHH! STRANGER DANGER! STRANGER DANGER!”
+	Lelouch jumps back, pointing at you suspiciously.
+	Lelouch: “Who are you?! I’ve never seen you before! My mama told me not to talk to strangers!”
+	He crosses his arms and squints at you.
+	Lelouch: “Wait a minute… You know my mama?”
+	Lelouch: “Her name’s Mariebelle! And I’m Lelouch! But how do I know you’re not some sneaky stranger pretending to know her, huh?!”
+	His stomach suddenly growls.
+	Lelouch: “Huh? What’s that? Mama made lunch?!”
+	Lelouch: “OOOH! I almost forgot! I’ve been playing all morning!”
+	He rubs his tummy.
+	Lelouch: “Hehe! Now that you mention it, I am getting pretty hungry…”
+	Lelouch: “Well, I guess you can’t be THAT bad if Mama sent you!”
+	Lelouch: “Alright! I’m going home before she eats all my food! Thanks, stranger!”
+	Lelouch starts running toward home, then suddenly stops.
+	Lelouch: “Oh! And if you see my mama, tell her I’m coming!”
+	He waves excitedly.
+	Lelouch: “BYEEEE!”
+else
+	Lelouch: “AHHH! STRANGER DANGER! STRANGER DANGER!”
+	Lelouch jumps back, pointing at you suspiciously.
+	Lelouch: “Who are you?! I’ve never seen you before! My mama told me not to talk to strangers!”
+	He crosses his arms and squints at you.
+	Lelouch: “Wait a minute… You know my mama?”
+	Lelouch: “Her name’s Mariebelle! And I’m Lelouch! But how do I know you’re not some sneaky stranger pretending to know her, huh?!”
+	His stomach suddenly growls.
+	Lelouch: “Huh? What’s that? Mama made lunch?!”
+	Lelouch: “OOOH! I almost forgot! I’ve been playing all morning!”
+	He rubs his tummy.
+	Lelouch: “Hehe! Now that you mention it, I am getting pretty hungry…”
+	Lelouch: “Well, I guess you can’t be THAT bad if Mama sent you!”
+	Lelouch: “Alright! I’m going home before she eats all my food! Thanks, stranger!”
+	Lelouch starts running toward home, then suddenly stops.
+	Lelouch: “Oh! And if you see my mama, tell her I’m coming!”
+	He waves excitedly.
+	Lelouch: “BYEEEE!”
+
+=> END

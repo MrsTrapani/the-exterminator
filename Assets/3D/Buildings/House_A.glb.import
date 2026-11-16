@@ -36,15 +36,15 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=1
+materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
 "lambert6.018": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Assets/3D/Buildings/lambert6.018.tres",
-"use_external/path": "uid://cn1ubs6gcasgy"
+"use_external/fallback_path": "res://Material/M_Building.tres",
+"use_external/path": "uid://trmfh52bi2mo"
 }
 },
 "nodes": {

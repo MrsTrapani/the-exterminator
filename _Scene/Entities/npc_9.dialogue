@@ -1,0 +1,25 @@
+~ start
+if GameState.boss_1_killed
+	Lumberjack Lars: “Oi! Watch yourself there, lad! This here’s a busy worksite! Wouldn’t want you getting flattened by a falling tree now, would we? Ha ha!”
+	Lumberjack Lars: “Name’s not important, but the craftsmanship sure is! I’m the village carpenter, you see. From the roofs over your head to the chairs beneath your backside, if it’s made of wood, chances are these two hands built it!”
+	Lumberjack Lars: “Need something made? I’m your man! Tables, doors, fences, you name it!”
+	Lumberjack Lars: “Though, if it’s a sword you’re after, best take yourself down to the smithy. I work wonders with timber, but steel? Ha! That’s a whole different beast!”
+	He wipes the sweat from his brow and rests his axe against his shoulder.
+	Lumberjack Lars: “Anyway, I’ve got a mountain of orders to finish, and you look like you’ve got places to be!”
+	Lumberjack Lars: “Ha! Well, it’s been a pleasure choppin’ it up with you, lad!”
+	Lumberjack Lars: “Now, off you go! And remember…”
+	He gives a hearty laugh.
+	Lumberjack Lars: “Keep your axe sharp and your spirits sharper! Happy chopping!”
+else
+	Lumberjack Lars: “Oi! Watch yourself there, lad! This here’s a busy worksite! Wouldn’t want you getting flattened by a falling tree now, would we? Ha ha!”
+	Lumberjack Lars: “Name’s not important, but the craftsmanship sure is! I’m the village carpenter, you see. From the roofs over your head to the chairs beneath your backside, if it’s made of wood, chances are these two hands built it!”
+	Lumberjack Lars: “Need something made? I’m your man! Tables, doors, fences, you name it!”
+	Lumberjack Lars: “Though, if it’s a sword you’re after, best take yourself down to the smithy. I work wonders with timber, but steel? Ha! That’s a whole different beast!”
+	He wipes the sweat from his brow and rests his axe against his shoulder.
+	Lumberjack Lars: “Anyway, I’ve got a mountain of orders to finish, and you look like you’ve got places to be!”
+	Lumberjack Lars: “Ha! Well, it’s been a pleasure choppin’ it up with you, lad!”
+	Lumberjack Lars: “Now, off you go! And remember…”
+	He gives a hearty laugh.
+	Lumberjack Lars: “Keep your axe sharp and your spirits sharper! Happy chopping!”
+
+=> END

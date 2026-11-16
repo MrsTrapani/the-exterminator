@@ -6,7 +6,7 @@ var is_leaving: bool = false
 func _ready() -> void:
 	loadout_ui.hide()
 	SignalHub.loadout_requested.connect(show_loadout)
-	loadout_ui.loadout_confirmed.connect(enter_battle)
+	SignalHub.loadout_confirmed.connect(enter_battle)
 
 func enter_battle() -> void:
 	if is_leaving:
