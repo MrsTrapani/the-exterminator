@@ -1,0 +1,15 @@
+~ start
+Spellblade: Hello...? Is anyone here?
+Reinhardt the Elderly Man: There you are. We knew you would come.
+Spellblade: Chronos... the librarian... They were guarding something, weren't they?
+Reinhardt the Elderly Man: Two guardians. Two locks. And such a helpful little spellblade.
+do flash_red()
+Spellblade: What have you done to me?
+Reinhardt the Elderly Man: Oh, dear child. We only opened the door.
+do flash_red()
+???: And you brought me the key.
+Spellblade: No... I came here to save them.
+???: You did. Every last one of us.
+do flash_red()
+The village falls silent. Somewhere in the dark, a clock begins to tick.
+=> END

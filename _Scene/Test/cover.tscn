@@ -1,0 +1,493 @@
+[gd_scene format=3 uid="uid://ban4y40bghxc1"]
+
+[ext_resource type="PackedScene" uid="uid://crqp3pcxlr4yx" path="res://_Scene/Map/map_field.tscn" id="2_y0376"]
+[ext_resource type="Script" uid="uid://qlsl4fder4j0" path="res://Scripts/Cards/upgrade_spawner.gd" id="3_7t5r4"]
+[ext_resource type="PackedScene" uid="uid://dkupjvu28eg04" path="res://_Scene/Upgrades/upgrade_back_n.tscn" id="4_sfq51"]
+[ext_resource type="Sky" uid="uid://dh771nio3jfo8" path="res://Externals/Binbun/SkiesFull/assets/BinbunSky/skies/stylized/stylized_warm_sky_01.tres" id="5_e3nsn"]
+[ext_resource type="PackedScene" uid="uid://c3f5k6746lv43" path="res://_Scene/Entities/npc_1.tscn" id="7_sv5sm"]
+[ext_resource type="PackedScene" uid="uid://dheey1jkj5xue" path="res://_Scene/Entities/npc_2.tscn" id="8_rhvyi"]
+[ext_resource type="PackedScene" uid="uid://ga131rxigec3" path="res://_Scene/Entities/npc_3.tscn" id="9_vs3ci"]
+[ext_resource type="PackedScene" uid="uid://bwlaeivngkike" path="res://_Scene/Entities/npc_4.tscn" id="10_rl5xe"]
+[ext_resource type="PackedScene" uid="uid://cdr3tbeargqpr" path="res://_Scene/Entities/npc_5.tscn" id="11_njo57"]
+[ext_resource type="PackedScene" uid="uid://butlwiy10myxf" path="res://_Scene/Entities/npc_6.tscn" id="12_6ptji"]
+[ext_resource type="PackedScene" uid="uid://b42m51xrnhkbm" path="res://_Scene/Entities/npc_7.tscn" id="13_iqygj"]
+[ext_resource type="PackedScene" uid="uid://hkbjxx1fnhrv" path="res://_Scene/Entities/npc_8.tscn" id="14_qve4e"]
+[ext_resource type="PackedScene" uid="uid://c0hurr44m4p3u" path="res://_Scene/Entities/npc_9.tscn" id="15_goaop"]
+[ext_resource type="PackedScene" uid="uid://c8jh1jqugwb8t" path="res://_Scene/Entities/npc_10.tscn" id="16_no5io"]
+[ext_resource type="FontFile" uid="uid://dw21cnk7vpkf" path="res://Assets/Font/BorderWall.otf" id="17_g5w6j"]
+[ext_resource type="Texture2D" uid="uid://28dghi5e4pck" path="res://Assets/2D/Icons/Inputs/UI_Input_Keyboard_WSAD.png" id="18_j0nq7"]
+[ext_resource type="Texture2D" uid="uid://byybchcmwk1v7" path="res://Assets/2D/Icons/Inputs/UI_Input_Keyboard_Space.png" id="19_kix88"]
+[ext_resource type="Texture2D" uid="uid://cjalc6e8mbn7m" path="res://Assets/2D/Icons/Inputs/UI_Input_Keyboard_E.png" id="20_xlt62"]
+[ext_resource type="Texture2D" uid="uid://dtdlu05akgsck" path="res://Assets/2D/Icons/Inputs/UI_Input_Keyboard_Backspace.png" id="21_ei3oh"]
+[ext_resource type="Texture2D" uid="uid://d06yrh4ysfv7m" path="res://Assets/2D/Icons/Inputs/UI_Input_Keyboard_Mouse.png" id="22_mtltm"]
+[ext_resource type="Texture2D" uid="uid://du6e7b5xkuucb" path="res://Assets/2D/Entities/Boss_1/cast_1.png" id="23_5jxxo"]
+[ext_resource type="Texture2D" uid="uid://ch82tp8rk446x" path="res://Assets/2D/UI/Speech/bubble_2.png" id="23_8oclf"]
+[ext_resource type="PackedScene" uid="uid://dw5svoj40ecfi" path="res://_Scene/UI/loadout.tscn" id="24_7ncol"]
+[ext_resource type="Texture2D" uid="uid://cnarq4vlymv1o" path="res://Assets/2D/Entities/Boss_1/cast_2.png" id="24_qnmw4"]
+[ext_resource type="Texture2D" uid="uid://cq45gw3db45ix" path="res://Assets/2D/Entities/Boss_1/cast_3.png" id="25_jgy71"]
+[ext_resource type="Texture2D" uid="uid://cqr851f6bv3db" path="res://Assets/2D/Entities/Boss_1/cast_4.png" id="26_fj07o"]
+[ext_resource type="Texture2D" uid="uid://7jdq6m3umbgk" path="res://Assets/2D/Entities/Boss_1/cast_5.png" id="27_nswr8"]
+[ext_resource type="Texture2D" uid="uid://d3yqrp8pd484r" path="res://Assets/2D/Entities/Boss_1/cast_6.png" id="28_7vyw1"]
+[ext_resource type="Texture2D" uid="uid://t351rqovdnbj" path="res://Assets/2D/Entities/Boss_1/dead_1.png" id="29_uxbpw"]
+[ext_resource type="Texture2D" uid="uid://db6h1re6yn4ub" path="res://Assets/2D/Entities/Boss_1/dead_2.png" id="30_7gvv4"]
+[ext_resource type="Texture2D" uid="uid://bdn68hhmxbry1" path="res://Assets/2D/Entities/Boss_1/dead_3.png" id="31_gdeff"]
+[ext_resource type="Texture2D" uid="uid://oofvbx8ygjq6" path="res://Assets/2D/Entities/Boss_1/dead_4.png" id="32_jf8b4"]
+[ext_resource type="Texture2D" uid="uid://b0yl6t0m5sjd4" path="res://Assets/2D/Entities/Boss_1/dead_5.png" id="33_erges"]
+[ext_resource type="Texture2D" uid="uid://bqltgs8dxb5tb" path="res://Assets/2D/Entities/Boss_1/idle_1.png" id="34_0i4qb"]
+[ext_resource type="Texture2D" uid="uid://cd3uxood2xe6b" path="res://Assets/2D/Entities/Boss_1/idle_2.png" id="35_224l5"]
+[ext_resource type="Texture2D" uid="uid://ddxka3cja2d0x" path="res://Assets/2D/Entities/Boss_1/idle_3.png" id="36_60o5e"]
+[ext_resource type="Texture2D" uid="uid://bn2i3qid868o7" path="res://Assets/2D/Entities/Boss_1/idle_4.png" id="37_8ycnt"]
+[ext_resource type="Texture2D" uid="uid://dxyq8nbsrhrh7" path="res://Assets/2D/Entities/Boss_1/idle_5.png" id="38_bbr8o"]
+[ext_resource type="Texture2D" uid="uid://ogjvroe7d2jj" path="res://Assets/2D/Entities/Boss_1/idle_6.png" id="39_x46vs"]
+[ext_resource type="Texture2D" uid="uid://jkop28rtl5f2" path="res://Assets/2D/Entities/Boss_2/cast_3.png" id="40_uqgmg"]
+[ext_resource type="Texture2D" uid="uid://c3eaqln344byi" path="res://Assets/2D/Entities/Boss_2/cast_4.png" id="41_p16vl"]
+[ext_resource type="Texture2D" uid="uid://c2jy45yd1s4da" path="res://Assets/2D/Entities/Boss_2/idle_1.png" id="42_ibbve"]
+[ext_resource type="Texture2D" uid="uid://b05o1b0othch8" path="res://Assets/2D/Entities/Boss_2/idle_2.png" id="43_61xve"]
+[ext_resource type="Texture2D" uid="uid://ddouwsta857jc" path="res://Assets/2D/Entities/Boss_2/fly_1.png" id="44_lpv6w"]
+[ext_resource type="Texture2D" uid="uid://7tuk71voiruo" path="res://Assets/2D/Entities/Boss_2/fly_2.png" id="45_ncgqg"]
+[ext_resource type="Texture2D" uid="uid://wc3t3dinpw4c" path="res://Assets/2D/Entities/Boss_2/fly_3.png" id="46_wvg3i"]
+[ext_resource type="Texture2D" uid="uid://c3bwa82agigif" path="res://Assets/2D/Entities/Boss_2/fly_4.png" id="47_eetss"]
+[ext_resource type="Texture2D" uid="uid://efx6vbdinlfd" path="res://Assets/2D/Entities/Boss_2/fly_5.png" id="48_if7lu"]
+[ext_resource type="Texture2D" uid="uid://dlhdfi1nwkat7" path="res://Assets/2D/Entities/Boss_2/fly_6.png" id="49_xycip"]
+[ext_resource type="Texture2D" uid="uid://dh5yljux3ur5u" path="res://Assets/2D/Entities/Boss_2/fly_7.png" id="50_32lsd"]
+[ext_resource type="Texture2D" uid="uid://bs2yyevac4h37" path="res://Assets/2D/Entities/Boss_2/cast_1.png" id="51_rhp4l"]
+[ext_resource type="Texture2D" uid="uid://c2gyvugiwpkbo" path="res://Assets/2D/Entities/Boss_2/cast_2.png" id="52_mkwcj"]
+[ext_resource type="Texture2D" uid="uid://44wmu1tknf7h" path="res://Assets/2D/Entities/Boss_2/atk_left_1.png" id="53_g66qp"]
+[ext_resource type="Texture2D" uid="uid://d4b4oqqf2g0nr" path="res://Assets/2D/Entities/Boss_2/atk_left_2.png" id="54_tj1cp"]
+[ext_resource type="Texture2D" uid="uid://cd0njo6rvbyxh" path="res://Assets/2D/Entities/Boss_2/atk_right_1.png" id="55_ba7yr"]
+[ext_resource type="Texture2D" uid="uid://c3dnbhi5rpvpk" path="res://Assets/2D/Entities/Boss_2/atk_right_2.png" id="56_bx8s4"]
+
+[sub_resource type="Environment" id="Environment_mxsx2"]
+background_mode = 2
+sky = ExtResource("5_e3nsn")
+ambient_light_source = 3
+adjustment_enabled = true
+adjustment_brightness = 1.2
+adjustment_saturation = 1.2
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f702s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_5jxxo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_qnmw4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_jgy71")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_fj07o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_nswr8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_7vyw1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_nswr8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_fj07o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_jgy71")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_qnmw4")
+}],
+"loop": 1,
+"name": &"cast",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"cast_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_uxbpw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_7gvv4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_gdeff")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_jf8b4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_erges")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("34_0i4qb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_224l5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_60o5e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_8ycnt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_bbr8o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_x46vs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_bbr8o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_8ycnt")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_treqi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("40_uqgmg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_p16vl")
+}],
+"loop": 1,
+"name": &"cast",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_ibbve")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_61xve")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("44_lpv6w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_ncgqg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_wvg3i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_eetss")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_if7lu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_xycip")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_32lsd")
+}],
+"loop": 0,
+"name": &"fly",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("51_rhp4l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_mkwcj")
+}],
+"loop": 1,
+"name": &"fly_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_ibbve")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_61xve")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("53_g66qp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_tj1cp")
+}],
+"loop": 1,
+"name": &"strike_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("55_ba7yr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_bx8s4")
+}],
+"loop": 1,
+"name": &"strike_right",
+"speed": 5.0
+}]
+
+[node name="Test" type="Node3D" unique_id=733729080]
+
+[node name="Map_Field" parent="." unique_id=1954453889 instance=ExtResource("2_y0376")]
+
+[node name="UpgradeSpawner" type="Node" parent="." unique_id=166387250]
+script = ExtResource("3_7t5r4")
+card_scene = ExtResource("4_sfq51")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=159677928]
+environment = SubResource("Environment_mxsx2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1486187999]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0.015616655, 5.656782, 0)
+
+[node name="Entities" type="Node3D" parent="." unique_id=1193040696]
+
+[node name="NPC_1" parent="Entities" unique_id=1954804558 instance=ExtResource("7_sv5sm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9018588, 0.13361979, -14.662548)
+
+[node name="NPC_2" parent="Entities" unique_id=394437078 instance=ExtResource("8_rhvyi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2815924, 0.09510839, -22.598063)
+
+[node name="NPC_3" parent="Entities" unique_id=546150186 instance=ExtResource("9_vs3ci")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4917316, 0.0951069, -14.512637)
+
+[node name="NPC_4" parent="Entities" unique_id=202646475 instance=ExtResource("10_rl5xe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.287966, 0.11508834, -15.08873)
+
+[node name="NPC_5" parent="Entities" unique_id=1318968825 instance=ExtResource("11_njo57")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.682838, 0.030654848, -15.109247)
+
+[node name="NPC_6" parent="Entities" unique_id=678146401 instance=ExtResource("12_6ptji")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.819162, -4.7683716e-07, -14.03303)
+
+[node name="NPC_7" parent="Entities" unique_id=15424376 instance=ExtResource("13_iqygj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.362399, 0.0108242035, -28.011307)
+
+[node name="NPC_8" parent="Entities" unique_id=525966730 instance=ExtResource("14_qve4e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.428655, 0.153656, -12.753117)
+
+[node name="NPC_9" parent="Entities" unique_id=183307366 instance=ExtResource("15_goaop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.699004, 0.34132415, -27.707226)
+
+[node name="NPC_10" parent="Entities" unique_id=1546544562 instance=ExtResource("16_no5io")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.404627, 0.09510839, -18.402533)
+
+[node name="UI" type="Control" parent="." unique_id=1502936694]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainUI" type="Control" parent="UI" unique_id=1150384776]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MainUI" unique_id=433493632]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 90.0
+offset_top = -190.0
+offset_right = 390.0
+offset_bottom = -32.0
+grow_vertical = 0
+theme_override_constants/separation = 15
+alignment = 2
+
+[node name="Keybind4" type="Label" parent="UI/MainUI/VBoxContainer" unique_id=1287349463]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.42745098, 0.23529412, 0.105882354, 1)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("17_g5w6j")
+theme_override_font_sizes/font_size = 25
+text = "Move"
+autowrap_mode = 2
+
+[node name="Backspace" type="TextureRect" parent="UI/MainUI/VBoxContainer/Keybind4" unique_id=160582268]
+layout_mode = 0
+offset_left = -74.0
+offset_top = -17.0
+offset_right = 226.0
+offset_bottom = 111.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_j0nq7")
+stretch_mode = 4
+
+[node name="Keybind3" type="Label" parent="UI/MainUI/VBoxContainer" unique_id=1998008840]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.42745098, 0.23529412, 0.105882354, 1)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("17_g5w6j")
+theme_override_font_sizes/font_size = 25
+text = "Jump"
+autowrap_mode = 2
+
+[node name="Backspace" type="TextureRect" parent="UI/MainUI/VBoxContainer/Keybind3" unique_id=1998091715]
+layout_mode = 0
+offset_left = -74.0
+offset_top = -17.0
+offset_right = 226.0
+offset_bottom = 111.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("19_kix88")
+stretch_mode = 4
+
+[node name="Keybind2" type="Label" parent="UI/MainUI/VBoxContainer" unique_id=1157476893]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.42745098, 0.23529412, 0.105882354, 1)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("17_g5w6j")
+theme_override_font_sizes/font_size = 25
+text = "Interact"
+autowrap_mode = 2
+
+[node name="Backspace" type="TextureRect" parent="UI/MainUI/VBoxContainer/Keybind2" unique_id=2077252419]
+layout_mode = 0
+offset_left = -74.0
+offset_top = -17.0
+offset_right = 226.0
+offset_bottom = 111.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("20_xlt62")
+stretch_mode = 4
+
+[node name="Keybind1" type="Label" parent="UI/MainUI/VBoxContainer" unique_id=1113366509]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.42745098, 0.23529412, 0.105882354, 1)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("17_g5w6j")
+theme_override_font_sizes/font_size = 25
+text = "Open menu"
+autowrap_mode = 2
+
+[node name="Backspace" type="TextureRect" parent="UI/MainUI/VBoxContainer/Keybind1" unique_id=1255117749]
+layout_mode = 0
+offset_left = -74.0
+offset_top = -17.0
+offset_right = 226.0
+offset_bottom = 111.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_ei3oh")
+stretch_mode = 4
+
+[node name="Keybind5" type="Label" parent="UI/MainUI/VBoxContainer" unique_id=650687687]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.42745098, 0.23529412, 0.105882354, 1)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("17_g5w6j")
+theme_override_font_sizes/font_size = 20
+text = "(Hold, slide middle mouse button)
+Rotate camera"
+autowrap_mode = 2
+
+[node name="Backspace" type="TextureRect" parent="UI/MainUI/VBoxContainer/Keybind5" unique_id=716316430]
+layout_mode = 0
+offset_left = -74.0
+offset_top = -5.0
+offset_right = 226.0
+offset_bottom = 123.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("22_mtltm")
+stretch_mode = 4
+
+[node name="Objective" type="TextureRect" parent="UI/MainUI" unique_id=405846213]
+self_modulate = Color(1, 1, 1, 0.7058824)
+layout_mode = 0
+offset_left = -86.775696
+offset_top = 17.0
+offset_right = 436.13605
+offset_bottom = 279.0
+texture = ExtResource("23_8oclf")
+expand_mode = 1
+stretch_mode = 4
+flip_h = true
+
+[node name="ObjectiveText" type="Label" parent="UI/MainUI/Objective" unique_id=123739608]
+custom_minimum_size = Vector2(400, 0)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 0
+offset_left = 133.7757
+offset_top = 48.0
+offset_right = 533.7757
+offset_bottom = 189.0
+theme_override_colors/font_color = Color(0.42745098, 0.23529412, 0.105882354, 1)
+theme_override_colors/font_shadow_color = Color(0.9894288, 0.89461243, 0.8572326, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("17_g5w6j")
+theme_override_font_sizes/font_size = 25
+text = "Objectives:
+x Talk to the villagers (optional)
+x Explore the village (optional)
+x Use the portal"
+autowrap_mode = 2
+
+[node name="Loadout" parent="UI" unique_id=1300223285 instance=ExtResource("24_7ncol")]
+visible = false
+layout_mode = 1
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1312276244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.829201, -5.3501444)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1630078608]
+process_priority = 1
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -26.645065, 22.732483, -53.183247)
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_f702s")
+animation = &"cast"
+
+[node name="AnimatedSprite3D2" type="AnimatedSprite3D" parent="." unique_id=961135166]
+process_priority = 1
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 9.614645, 24.92779, -48.176743)
+sprite_frames = SubResource("SpriteFrames_treqi")
+animation = &"fly_idle"

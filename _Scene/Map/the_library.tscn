@@ -9,6 +9,30 @@
 [ext_resource type="PackedScene" uid="uid://jwprsyprrpye" path="res://_Scene/Prefabs/Entities/player.tscn" id="4_hrcxi"]
 [ext_resource type="Texture2D" uid="uid://eq3uc8u0x4g1" path="res://Assets/2D/UI/Books/book3.png" id="4_nlru2"]
 [ext_resource type="Texture2D" uid="uid://73g2pu70n0su" path="res://Assets/2D/UI/Books/book4.png" id="5_d6lvy"]
+[ext_resource type="Texture2D" uid="uid://c58ots7o580uu" path="res://Assets/2D/UI/Books/e_medusa.png" id="18_ofk4t"]
+[ext_resource type="Texture2D" uid="uid://d13rwnjj2hhd0" path="res://Assets/2D/UI/Books/e_eye.png" id="19_xoyci"]
+[ext_resource type="Texture2D" uid="uid://blyd6742bbsrc" path="res://Assets/2D/UI/Books/e_dragon.png" id="20_w5nwa"]
+[ext_resource type="ArrayMesh" uid="uid://f40ecwp3sg5n" path="res://Assets/3D/Arena/arena_2_danger_line.obj" id="21_nr6jf"]
+[ext_resource type="PackedScene" uid="uid://cvwqvvrcypclj" path="res://_Scene/VFXVFX/impact_simple_bookline.tscn" id="22_qjpy7"]
+[ext_resource type="ArrayMesh" uid="uid://bk581ifwmxp0m" path="res://Assets/3D/Arena/arena_2_danger_half.obj" id="23_iuf5f"]
+[ext_resource type="PackedScene" uid="uid://8y1wo1sb1frt" path="res://_Scene/Entities/boss_2.tscn" id="24_lmmuu"]
+[ext_resource type="PackedScene" uid="uid://rg7veu12gl8u" path="res://_Scene/VFXVFX/impact_simple_half.tscn" id="25_jaob0"]
+[ext_resource type="Script" uid="uid://dyktx2d88b6yy" path="res://Scripts/Mechanic/mechanic_tiltilation.gd" id="30_tilt"]
+[ext_resource type="Script" uid="uid://v2f352072rk5" path="res://Scripts/Resources/skill_resource.gd" id="31_skill_resource"]
+[ext_resource type="PackedScene" uid="uid://tx2s0gifyxv7" path="res://_Scene/UI/battle_ui.tscn" id="32_battle_ui"]
+[ext_resource type="PackedScene" uid="uid://c12vsu2o2x872" path="res://_Scene/UI/pause_ui.tscn" id="33_m8ok3"]
+[ext_resource type="Script" uid="uid://3e7a6jakvex0" path="res://Scripts/Game/skill_handler.gd" id="33_skill_handler"]
+[ext_resource type="Resource" uid="uid://dpds77b5iampt" path="res://Scripts/Resources/Skills/melee_1.tres" id="34_melee"]
+[ext_resource type="Resource" uid="uid://b4nbe7uaoqo1j" path="res://Scripts/Resources/Skills/melee_2.tres" id="35_heavy"]
+[ext_resource type="Resource" uid="uid://dwtwsub62sgk7" path="res://Scripts/Resources/Skills/ranged_1.tres" id="36_ranged"]
+[ext_resource type="Resource" uid="uid://cajqe33brelka" path="res://Scripts/Resources/Skills/ranged_2.tres" id="37_heavy_ranged"]
+[ext_resource type="Script" uid="uid://c3a8b7ymvgdux" path="res://Scripts/Mechanic/mechanic_onceuponatime.gd" id="40_once"]
+[ext_resource type="Script" uid="uid://t10i8et5pccr" path="res://Scripts/Mechanic/mechanic_wingstrike.gd" id="41_wing"]
+[ext_resource type="Script" uid="uid://cd570wg2m2bwn" path="res://Scripts/Mechanic/mechanic_spilledink.gd" id="42_ink"]
+[ext_resource type="Script" uid="uid://c1jt37typc30u" path="res://Scripts/Mechanic/library_battle_manager.gd" id="43_manager"]
+[ext_resource type="Resource" path="res://Scripts/Resources/Battles/the_library.tres" id="44_battle"]
+[ext_resource type="Script" uid="uid://ykn18p77nhbt" path="res://Scripts/Mechanic/mechanic_bookmarkslice.gd" id="45_bookmark"]
+[ext_resource type="PackedScene" uid="uid://ml8yo6qnr4ii" path="res://_Scene/UI/boss_intro_ui.tscn" id="46_intro"]
 
 [sub_resource type="Environment" id="Environment_n4jhn"]
 background_mode = 2
@@ -38,8 +62,108 @@ size = Vector3(35, 10, 8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_nlru2"]
 size = Vector3(35, 10, 16)
 
-[node name="TheLibrary" type="Node3D" unique_id=1436432052]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjpy7"]
+transparency = 1
+albedo_color = Color(4.238373, 1.2038693, 0, 0.39215687)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lmmuu"]
+transparency = 1
+albedo_color = Color(4.238373, 1.2038693, 0, 0.39215687)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mxsx2"]
+size = Vector3(6.82666, 0.35, 22.818237)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mxsx2"]
+size = Vector3(2.22, 7.51, 0.5)
+
+[sub_resource type="Animation" id="Animation_hkr7s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 7.2667065, 32.153614)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("boss2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.6296225, -12.410968)]
+}
+
+[sub_resource type="Animation" id="Animation_g11ng"]
+resource_name = "boss_anim"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 7.2667065, 32.153614), Vector3(0, 7.267, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("boss2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(3, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -50, -12.411), Vector3(0, 40, -12.411), Vector3(0, 1.63, -12.411)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("boss2")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(3, 5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play_reveal_fly"
+}, {
+"args": [],
+"method": &"finish_reveal_fly"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hkr7s"]
+_data = {
+&"RESET": SubResource("Animation_hkr7s"),
+&"boss_anim": SubResource("Animation_g11ng")
+}
+
+[node name="TheLibrary" type="Node3D" unique_id=1436432052 node_paths=PackedStringArray("battle_ui", "boss_intro_ui")]
 script = ExtResource("1_7psvc")
+debug_skills = Array[ExtResource("31_skill_resource")]([ExtResource("34_melee"), ExtResource("35_heavy"), ExtResource("36_ranged"), ExtResource("37_heavy_ranged")])
+battle_ui = NodePath("BattleUI")
+boss_intro_ui = NodePath("BossIntroUI")
+opening_speech = "Another spellblade? Do come in. I have been meaning to finish your story."
+
+[node name="boss2" parent="." unique_id=1278953861 instance=ExtResource("24_lmmuu")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1.6296225, -12.410968)
+max_health = 20000.0
 
 [node name="Arena" type="Node3D" parent="." unique_id=1291998192]
 
@@ -157,6 +281,9 @@ transform = Transform3D(1, 0, 0, 0, -0.9659258, 0.25881907, 0, -0.25881907, -0.9
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1153696, 9.512485)
 
 [node name="Tiltilation" type="Node3D" parent="." unique_id=1809956575]
+script = ExtResource("30_tilt")
+tilt_angle = 20.0
+slide_speed = 5.0
 
 [node name="T1" type="Label3D" parent="Tiltilation" unique_id=1085522878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.549602, 4.353258, -8.934903)
@@ -186,6 +313,7 @@ font_size = 1000
 outline_size = 50
 
 [node name="Death" type="Area3D" parent="." unique_id=1200333440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.410963, 0)
 input_ray_pickable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Death" unique_id=284671443]
@@ -216,9 +344,333 @@ input_ray_pickable = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.484892, 7.7473764)
 shape = SubResource("BoxShape3D_nlru2")
 
+[node name="BattleUI" parent="." unique_id=233382048 node_paths=PackedStringArray("player", "boss") instance=ExtResource("32_battle_ui")]
+player = NodePath("../Player")
+boss = NodePath("../boss2")
+boss_type = 1
+
+[node name="SkillHandler" type="Node" parent="." unique_id=1750572039 node_paths=PackedStringArray("battle_ui", "boss")]
+script = ExtResource("33_skill_handler")
+battle_ui = NodePath("../BattleUI")
+cooldown_message = "Skill is on cooldown!"
+boss = NodePath("../boss2")
+requires_boss_intro = false
+
+[node name="OnceUponATime" type="Node3D" parent="." unique_id=104391810]
+script = ExtResource("40_once")
+
+[node name="Medusa" type="Node3D" parent="OnceUponATime" unique_id=1621972851]
+visible = false
+
+[node name="Front" type="Sprite3D" parent="OnceUponATime/Medusa" unique_id=525029971]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 3.574524, -10.886671)
+texture = ExtResource("18_ofk4t")
+
+[node name="Left" type="Sprite3D" parent="OnceUponATime/Medusa" unique_id=1576775853]
+transform = Transform3D(-3.278354e-08, 0, 0.75, 0, 0.75, 0, -0.75, 0, -3.278354e-08, -16.112274, 3.574524, 0.10049057)
+texture = ExtResource("18_ofk4t")
+
+[node name="Right" type="Sprite3D" parent="OnceUponATime/Medusa" unique_id=57448885]
+transform = Transform3D(-3.278354e-08, 0, -0.75, 0, 0.75, 0, 0.75, 0, -3.278354e-08, 16.346748, 3.574524, 0.10049057)
+texture = ExtResource("18_ofk4t")
+
+[node name="Basilisk" type="Node3D" parent="OnceUponATime" unique_id=1185569841]
+visible = false
+
+[node name="1" type="Sprite3D" parent="OnceUponATime/Basilisk" unique_id=28506693]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -8.037903, 3.574524, -10.886671)
+texture = ExtResource("19_xoyci")
+
+[node name="2" type="Sprite3D" parent="OnceUponATime/Basilisk" unique_id=572914351]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 8.267914, 3.574524, -10.886671)
+texture = ExtResource("19_xoyci")
+
+[node name="Dragon" type="Node3D" parent="OnceUponATime" unique_id=534408092]
+visible = false
+
+[node name="VarA" type="Node3D" parent="OnceUponATime/Dragon" unique_id=1634276797]
+
+[node name="1" type="Sprite3D" parent="OnceUponATime/Dragon/VarA" unique_id=2144817961]
+transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, -14.402378, 3.2293215, 7.2549343)
+texture = ExtResource("20_w5nwa")
+
+[node name="Arena2DangerLine" type="MeshInstance3D" parent="OnceUponATime/Dragon/VarA/1" unique_id=561791297]
+transform = Transform3D(0.9999998, 0, -7.1054274e-15, 0, 0.9999998, 0, 7.1054274e-15, 0, 0.9999998, -0.014631271, -0.3902526, -7.5290813)
+top_level = true
+visible = false
+mesh = ExtResource("21_nr6jf")
+surface_material_override/0 = SubResource("StandardMaterial3D_qjpy7")
+
+[node name="VFXImpact_01" parent="OnceUponATime/Dragon/VarA/1" unique_id=978543547 instance=ExtResource("22_qjpy7")]
+transform = Transform3D(1.9999999, 0, -7.1054274e-15, 0, 1.9999999, 0, 7.1054274e-15, 0, 1.9999999, -1.9073486e-06, 0, -7.563282)
+top_level = true
+visible = false
+
+[node name="2" type="Sprite3D" parent="OnceUponATime/Dragon/VarA" unique_id=44727688]
+transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, -14.402378, 3.2293215, 2.2143292)
+texture = ExtResource("20_w5nwa")
+
+[node name="Arena2DangerLine" type="MeshInstance3D" parent="OnceUponATime/Dragon/VarA/2" unique_id=296640890]
+transform = Transform3D(0.9999998, 0, -7.1054274e-15, 0, 0.9999998, 0, 7.1054274e-15, 0, 0.9999998, -0.014630318, -0.3902526, 2.4303126)
+top_level = true
+visible = false
+mesh = ExtResource("21_nr6jf")
+surface_material_override/0 = SubResource("StandardMaterial3D_qjpy7")
+
+[node name="VFXImpact_01" parent="OnceUponATime/Dragon/VarA/2" unique_id=1199496878 instance=ExtResource("22_qjpy7")]
+transform = Transform3D(1.9999999, 0, -7.1054274e-15, 0, 1.9999999, 0, 7.1054274e-15, 0, 1.9999999, -1.9073486e-06, 0, 2.436718)
+top_level = true
+visible = false
+
+[node name="4" type="Sprite3D" parent="OnceUponATime/Dragon/VarA" unique_id=666525065]
+transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, -14.402378, 3.2293215, -8.785671)
+texture = ExtResource("20_w5nwa")
+
+[node name="Arena2DangerLine" type="MeshInstance3D" parent="OnceUponATime/Dragon/VarA/4" unique_id=215229054]
+transform = Transform3D(0.9999998, 0, -7.1054274e-15, 0, 0.9999998, 0, 7.1054274e-15, 0, 0.9999998, -0.014629364, -0.3902526, 7.430313)
+top_level = true
+visible = false
+mesh = ExtResource("21_nr6jf")
+surface_material_override/0 = SubResource("StandardMaterial3D_qjpy7")
+
+[node name="VFXImpact_01" parent="OnceUponATime/Dragon/VarA/4" unique_id=1862857350 instance=ExtResource("22_qjpy7")]
+transform = Transform3D(1.9999999, 0, -7.1054274e-15, 0, 1.9999999, 0, 7.1054274e-15, 0, 1.9999999, -1.9073486e-06, 0, 7.436718)
+top_level = true
+visible = false
+
+[node name="VarB" type="Node3D" parent="OnceUponATime/Dragon" unique_id=2085422569]
+visible = false
+
+[node name="2" type="Sprite3D" parent="OnceUponATime/Dragon/VarB" unique_id=297992821]
+transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, 14.517664, 3.2293215, 2.2143292)
+texture = ExtResource("20_w5nwa")
+
+[node name="Arena2DangerLine" type="MeshInstance3D" parent="OnceUponATime/Dragon/VarB/2" unique_id=335738475]
+transform = Transform3D(0.9999998, 0, -7.1054274e-15, 0, 0.9999998, 0, 7.1054274e-15, 0, 0.9999998, -0.014630318, -0.3902526, 2.4303126)
+top_level = true
+visible = false
+mesh = ExtResource("21_nr6jf")
+surface_material_override/0 = SubResource("StandardMaterial3D_qjpy7")
+
+[node name="VFXImpact_01" parent="OnceUponATime/Dragon/VarB/2" unique_id=360311889 instance=ExtResource("22_qjpy7")]
+transform = Transform3D(1.9999999, 0, -7.1054274e-15, 0, 1.9999999, 0, 7.1054274e-15, 0, 1.9999999, -1.9073486e-06, 0, 2.436718)
+top_level = true
+visible = false
+
+[node name="3" type="Sprite3D" parent="OnceUponATime/Dragon/VarB" unique_id=626796532]
+transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, 14.517664, 3.2293215, -3.7450657)
+texture = ExtResource("20_w5nwa")
+
+[node name="Arena2DangerLine" type="MeshInstance3D" parent="OnceUponATime/Dragon/VarB/3" unique_id=331539433]
+transform = Transform3D(0.9999998, 0, -7.1054274e-15, 0, 0.9999998, 0, 7.1054274e-15, 0, 0.9999998, -0.014629364, -0.3902526, -2.569687)
+top_level = true
+visible = false
+mesh = ExtResource("21_nr6jf")
+surface_material_override/0 = SubResource("StandardMaterial3D_qjpy7")
+
+[node name="VFXImpact_01" parent="OnceUponATime/Dragon/VarB/3" unique_id=1780284132 instance=ExtResource("22_qjpy7")]
+transform = Transform3D(1.9999999, 0, -7.1054274e-15, 0, 1.9999999, 0, 7.1054274e-15, 0, 1.9999999, -1.9073486e-06, 0, -2.563282)
+top_level = true
+visible = false
+
+[node name="4" type="Sprite3D" parent="OnceUponATime/Dragon/VarB" unique_id=838891960]
+transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, 14.517664, 3.2293215, -8.785671)
+texture = ExtResource("20_w5nwa")
+
+[node name="Arena2DangerLine" type="MeshInstance3D" parent="OnceUponATime/Dragon/VarB/4" unique_id=1307024526]
+transform = Transform3D(0.9999998, 0, -7.1054274e-15, 0, 0.9999998, 0, 7.1054274e-15, 0, 0.9999998, -0.014629364, -0.3902526, 7.430313)
+top_level = true
+visible = false
+mesh = ExtResource("21_nr6jf")
+surface_material_override/0 = SubResource("StandardMaterial3D_qjpy7")
+
+[node name="VFXImpact_01" parent="OnceUponATime/Dragon/VarB/4" unique_id=1335640398 instance=ExtResource("22_qjpy7")]
+transform = Transform3D(1.9999999, 0, -7.1054274e-15, 0, 1.9999999, 0, 7.1054274e-15, 0, 1.9999999, -1.9073486e-06, 0, 7.436718)
+top_level = true
+visible = false
+
+[node name="VarC" type="Node3D" parent="OnceUponATime/Dragon" unique_id=1838298514]
+visible = false
+
+[node name="1" type="Sprite3D" parent="OnceUponATime/Dragon/VarC" unique_id=237319949]
+transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, 14.09967, 3.2293215, 7.2549343)
+texture = ExtResource("20_w5nwa")
+
+[node name="Arena2DangerLine" type="MeshInstance3D" parent="OnceUponATime/Dragon/VarC/1" unique_id=1117891261]
+transform = Transform3D(0.9999998, 0, -7.1054274e-15, 0, 0.9999998, 0, 7.1054274e-15, 0, 0.9999998, -0.014631271, -0.3902526, -7.5290813)
+top_level = true
+visible = false
+mesh = ExtResource("21_nr6jf")
+surface_material_override/0 = SubResource("StandardMaterial3D_qjpy7")
+
+[node name="VFXImpact_01" parent="OnceUponATime/Dragon/VarC/1" unique_id=1148656967 instance=ExtResource("22_qjpy7")]
+transform = Transform3D(1.9999999, 0, -7.1054274e-15, 0, 1.9999999, 0, 7.1054274e-15, 0, 1.9999999, -1.9073486e-06, 0, -7.563282)
+top_level = true
+visible = false
+
+[node name="2" type="Sprite3D" parent="OnceUponATime/Dragon/VarC" unique_id=827482051]
+transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, 14.09967, 3.2293215, 2.2143292)
+texture = ExtResource("20_w5nwa")
+
+[node name="Arena2DangerLine" type="MeshInstance3D" parent="OnceUponATime/Dragon/VarC/2" unique_id=1763508053]
+transform = Transform3D(0.9999998, 0, -7.1054274e-15, 0, 0.9999998, 0, 7.1054274e-15, 0, 0.9999998, -0.014630318, -0.3902526, 2.4303126)
+top_level = true
+visible = false
+mesh = ExtResource("21_nr6jf")
+surface_material_override/0 = SubResource("StandardMaterial3D_qjpy7")
+
+[node name="VFXImpact_01" parent="OnceUponATime/Dragon/VarC/2" unique_id=1341576363 instance=ExtResource("22_qjpy7")]
+transform = Transform3D(1.9999999, 0, -7.1054274e-15, 0, 1.9999999, 0, 7.1054274e-15, 0, 1.9999999, -1.9073486e-06, 0, 2.436718)
+top_level = true
+visible = false
+
+[node name="3" type="Sprite3D" parent="OnceUponATime/Dragon/VarC" unique_id=408128185]
+transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, -14.402378, 3.2293215, -3.7450657)
+texture = ExtResource("20_w5nwa")
+
+[node name="Arena2DangerLine" type="MeshInstance3D" parent="OnceUponATime/Dragon/VarC/3" unique_id=928643110]
+transform = Transform3D(0.9999998, 0, -7.1054274e-15, 0, 0.9999998, 0, 7.1054274e-15, 0, 0.9999998, -0.014629364, -0.3902526, -2.569687)
+top_level = true
+visible = false
+mesh = ExtResource("21_nr6jf")
+surface_material_override/0 = SubResource("StandardMaterial3D_qjpy7")
+
+[node name="VFXImpact_01" parent="OnceUponATime/Dragon/VarC/3" unique_id=1079225494 instance=ExtResource("22_qjpy7")]
+transform = Transform3D(1.9999999, 0, -7.1054274e-15, 0, 1.9999999, 0, 7.1054274e-15, 0, 1.9999999, -1.9073486e-06, 0, -2.563282)
+top_level = true
+visible = false
+
+[node name="VarD" type="Node3D" parent="OnceUponATime/Dragon" unique_id=1824942325]
+
+[node name="2" type="Sprite3D" parent="OnceUponATime/Dragon/VarD" unique_id=1142944208]
+transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, 13.971119, 3.2293215, 2.2143292)
+texture = ExtResource("20_w5nwa")
+
+[node name="Arena2DangerLine" type="MeshInstance3D" parent="OnceUponATime/Dragon/VarD/2" unique_id=1681311182]
+transform = Transform3D(0.9999998, 0, -7.1054274e-15, 0, 0.9999998, 0, 7.1054274e-15, 0, 0.9999998, -0.014630318, -0.3902526, 2.4303126)
+top_level = true
+visible = false
+mesh = ExtResource("21_nr6jf")
+surface_material_override/0 = SubResource("StandardMaterial3D_qjpy7")
+
+[node name="VFXImpact_01" parent="OnceUponATime/Dragon/VarD/2" unique_id=773087419 instance=ExtResource("22_qjpy7")]
+transform = Transform3D(1.9999999, 0, -7.1054274e-15, 0, 1.9999999, 0, 7.1054274e-15, 0, 1.9999999, -1.9073486e-06, 0, 2.436718)
+top_level = true
+visible = false
+
+[node name="3" type="Sprite3D" parent="OnceUponATime/Dragon/VarD" unique_id=1627630872]
+transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, -14.402378, 3.2293215, -3.7450657)
+texture = ExtResource("20_w5nwa")
+
+[node name="Arena2DangerLine" type="MeshInstance3D" parent="OnceUponATime/Dragon/VarD/3" unique_id=381092167]
+transform = Transform3D(0.9999998, 0, -7.1054274e-15, 0, 0.9999998, 0, 7.1054274e-15, 0, 0.9999998, -0.014629364, -0.3902526, -2.569687)
+top_level = true
+visible = false
+mesh = ExtResource("21_nr6jf")
+surface_material_override/0 = SubResource("StandardMaterial3D_qjpy7")
+
+[node name="VFXImpact_01" parent="OnceUponATime/Dragon/VarD/3" unique_id=1879038561 instance=ExtResource("22_qjpy7")]
+transform = Transform3D(1.9999999, 0, -7.1054274e-15, 0, 1.9999999, 0, 7.1054274e-15, 0, 1.9999999, -1.9073486e-06, 0, -2.563282)
+top_level = true
+visible = false
+
+[node name="4" type="Sprite3D" parent="OnceUponATime/Dragon/VarD" unique_id=542660724]
+transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.3113417e-08, 14.631479, 3.2293215, -8.785671)
+texture = ExtResource("20_w5nwa")
+
+[node name="Arena2DangerLine" type="MeshInstance3D" parent="OnceUponATime/Dragon/VarD/4" unique_id=1037887088]
+transform = Transform3D(0.9999998, 0, -7.1054274e-15, 0, 0.9999998, 0, 7.1054274e-15, 0, 0.9999998, -0.014629364, -0.3902526, 7.430313)
+top_level = true
+visible = false
+mesh = ExtResource("21_nr6jf")
+surface_material_override/0 = SubResource("StandardMaterial3D_qjpy7")
+
+[node name="VFXImpact_01" parent="OnceUponATime/Dragon/VarD/4" unique_id=1820611288 instance=ExtResource("22_qjpy7")]
+transform = Transform3D(1.9999999, 0, -7.1054274e-15, 0, 1.9999999, 0, 7.1054274e-15, 0, 1.9999999, -1.9073486e-06, 0, 7.436718)
+top_level = true
+visible = false
+
+[node name="WingStrike" type="Node3D" parent="." unique_id=201980777]
+script = ExtResource("41_wing")
+
+[node name="Left" type="MeshInstance3D" parent="WingStrike" unique_id=1311859877]
+transform = Transform3D(0.99, 0, 0, 0, 0.99, 0, 0, 0, 0.99, 0, -1.1755905, 0)
+visible = false
+mesh = ExtResource("23_iuf5f")
+surface_material_override/0 = SubResource("StandardMaterial3D_lmmuu")
+
+[node name="VFXImpact_01" parent="WingStrike/Left" unique_id=812517759 instance=ExtResource("25_jaob0")]
+transform = Transform3D(1.010101, 0, 0, 0, 1.010101, 0, 0, 0, 1.010101, 0, 1.1874651, 0)
+
+[node name="Right" type="MeshInstance3D" parent="WingStrike" unique_id=967659867]
+transform = Transform3D(-0.98999995, 0, -8.6548546e-08, 0, 0.98999995, 0, 8.6548546e-08, 0, -0.98999995, 0, -1.1755905, 0)
+visible = false
+mesh = ExtResource("23_iuf5f")
+surface_material_override/0 = SubResource("StandardMaterial3D_lmmuu")
+
+[node name="VFXImpact_01" parent="WingStrike/Right" unique_id=1758447426 instance=ExtResource("25_jaob0")]
+transform = Transform3D(1.010101, 0, 0, 0, 1.010101, 0, 0, 0, 1.010101, 0, 1.1874651, 0)
+
+[node name="SpilledInk" type="Node3D" parent="." unique_id=1404539276]
+script = ExtResource("42_ink")
+
+[node name="BattleManager" type="Node" parent="." unique_id=126053239]
+script = ExtResource("43_manager")
+battle_resource = ExtResource("44_battle")
+spilledink_dialogue = "Mind the ink, little spellblade. Some stains never come out!"
+tiltilation_dialogue = "A little change of perspective. Do try to keep your place!"
+dragon_dialogue = "And from the pages came a dragon. Stand aside, or become a cautionary tale!"
+medusa_dialogue = "Such a captivating story. Can you bear to look away?"
+basilisk_dialogue = "Not a step. Not a spell. Silence in my library!"
+onceuponatime_dialogue = "Once upon a time, a foolish spellblade opened the wrong book..."
+wingstrike_dialogue = "An unruly reader! Allow me to turn you out!"
+bookmarkslice_dialogue = "Up you get, little spellblade. Mind the bookmark!"
+afterwords_dialogue = "No sequel. No second chances. This is where your story ends!"
+onceuponawing_dialogue = "Pay attention to the story, little spellblade. And mind your manners!"
+satisfyingend_dialogue = "Every good story deserves a satisfying end. Let us write yours!"
+
+[node name="BookmarkSlice" type="Node3D" parent="." unique_id=133403826]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -11.204492)
+script = ExtResource("45_bookmark")
+
+[node name="Sprite3D" type="Sprite3D" parent="BookmarkSlice" unique_id=385906151]
+transform = Transform3D(-3, -2.6226832e-07, 1.1878021e-14, 0, -1.3113416e-07, -3.108314, 2.6226832e-07, -3, 1.3586872e-07, 0, 1.8088675, 11.810718)
+visible = false
+render_priority = 1
+texture = ExtResource("2_4vb07")
+
+[node name="Area3D" type="Area3D" parent="BookmarkSlice" unique_id=256353018]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BookmarkSlice/Area3D" unique_id=1811982954]
+transform = Transform3D(0.9889124, 0, 0.14849986, 0, 1, 0, -0.14849986, 0, 0.9889124, 2.7287064, 1.7568359, 12.18249)
+shape = SubResource("BoxShape3D_mxsx2")
+
+[node name="DangerZone" type="Node3D" parent="BookmarkSlice" unique_id=1568843653]
+
+[node name="DangerZone" type="MeshInstance3D" parent="BookmarkSlice/DangerZone" unique_id=870773844]
+transform = Transform3D(-2.9617853, -0.4773148, 2.161738e-08, -4.3081282e-16, -1.3113414e-07, -3.108314, 0.4773148, -2.9617853, 1.3413798e-07, 2.794283, 0.99152803, 12.307637)
+mesh = SubResource("BoxMesh_mxsx2")
+surface_material_override/0 = SubResource("StandardMaterial3D_lmmuu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1617652960]
+libraries/ = SubResource("AnimationLibrary_hkr7s")
+
+[node name="BossIntroUI" parent="." unique_id=1602355005 node_paths=PackedStringArray("player") instance=ExtResource("46_intro")]
+t_map_name = "The Lost Library"
+t_boss_name = "The Dreamer"
+player = NodePath("../Player")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1965266317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2667065, 32.153614)
+
+[node name="PauseUI" parent="." unique_id=1508273143 instance=ExtResource("33_m8ok3")]
+
 [connection signal="body_entered" from="Death" to="." method="_on_death_body_entered"]
 [connection signal="body_entered" from="AggroRange" to="." method="_on_aggro_range_body_entered"]
-[connection signal="body_entered" from="MeleeZone" to="." method="_on_melee_zone_body_entered"]
-[connection signal="body_exited" from="MeleeZone" to="." method="_on_melee_zone_body_exited"]
-[connection signal="body_entered" from="RangeZone" to="." method="_on_range_zone_body_entered"]
-[connection signal="body_exited" from="RangeZone" to="." method="_on_range_zone_body_exited"]
+[connection signal="body_entered" from="MeleeZone" to="SkillHandler" method="_on_melee_zone_body_entered"]
+[connection signal="body_exited" from="MeleeZone" to="SkillHandler" method="_on_melee_zone_body_exited"]
+[connection signal="body_entered" from="RangeZone" to="SkillHandler" method="_on_range_zone_body_entered"]
+[connection signal="body_exited" from="RangeZone" to="SkillHandler" method="_on_range_zone_body_exited"]
+[connection signal="body_entered" from="BookmarkSlice/Area3D" to="BookmarkSlice" method="_on_area_3d_body_entered"]
+
+[editable path="Arena/boss_2_arena"]

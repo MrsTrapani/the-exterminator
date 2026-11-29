@@ -55,6 +55,7 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if event.is_action_pressed(next_action) or event.is_action_pressed(skip_action):
+		MusicPlayer.play_dialogue_confirmed()
 		get_viewport().set_input_as_handled()
 		if dialogue_label.is_typing:
 			dialogue_label.skip_typing()

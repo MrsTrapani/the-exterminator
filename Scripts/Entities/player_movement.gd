@@ -19,20 +19,25 @@ var current_health: float = 10000.0
 @onready var rotation_indicator: Sprite3D = $RotationIndicator
 
 var facing: String = "F"
+var facing_direction: Vector3 = Vector3.BACK
 var rotating_camera: bool = false
 var previous_mouse_mode: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
 var can_move: bool = true
 var is_dead: bool = false
 var is_casting: bool = false
 var is_attacking: bool = false
+var tilt_velocity: Vector3 = Vector3.ZERO
 var dash_remaining: float = 0.0
 var dash_direction: Vector3 = Vector3.ZERO
 var dash_speed: float = 20.0
+var stun_remaining: float = 0.0
+var action_number: int = 0
 
 
 func _ready() -> void:
 	current_health = max_health
 	sprite.animation_finished.connect(_on_attack_animation_finished)
+	rotation_indicator.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	stop_melee_effect()
 	sprite.play("Idle_F")
 	if get_tree().root.has_node("BattleFade"):
@@ -54,12 +59,30 @@ func take_damage(amount: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	var camera_forward := -camera.global_basis.z
+	update_rotation_indicator()
+	if not is_casting and not is_attacking:
+		update_animation(Vector2.ZERO)
+
+func update_rotation_indicator() -> void:
+	var direction := -camera.global_basis.z if rotating_camera else facing_direction
+	direction.y = 0.0
+	if not direction.is_zero_approx():
+		rotation_indicator.global_rotation.y = atan2(direction.x, direction.z)
+
+func face_target(target: Node3D) -> void:
+	var direction := target.global_position - global_position
+	direction.y = 0.0
+	if direction.is_zero_approx():
+		return
+	facing_direction = direction.normalized()
+	update_animation(Vector2.ZERO)
+	update_rotation_indicator()
 
 
 func _physics_process(delta: float) -> void:
+	stun_remaining = maxf(0.0, stun_remaining - delta)
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	if not can_move:
+	if not can_move or stun_remaining > 0.0:
 		input_dir = Vector2.ZERO
 		velocity.x = 0.0
 		velocity.z = 0.0
@@ -75,10 +98,13 @@ func _physics_process(delta: float) -> void:
 	horizontal_velocity = horizontal_velocity.move_toward(target_velocity, move_rate * delta)
 	velocity.x = horizontal_velocity.x
 	velocity.z = horizontal_velocity.y
+	if not can_move or stun_remaining > 0.0:
+		velocity.x = tilt_velocity.x
+		velocity.z = tilt_velocity.z
 
 	if not is_on_floor():
 		velocity += get_gravity() * gravity_multiplier * delta
-	elif can_move and Input.is_action_just_pressed("jump"):
+	elif can_move and stun_remaining == 0.0 and Input.is_action_just_pressed("jump"):
 		velocity.y = jump_velocity
 
 	var was_dashing := dash_remaining > 0.0
@@ -103,17 +129,34 @@ func dash(distance: float) -> void:
 	dash_direction = dash_direction.normalized()
 	dash_remaining = distance / dash_speed
 
+func stun(duration: float) -> void:
+	stun_remaining = maxf(stun_remaining, duration)
+	is_casting = false
+	is_attacking = false
+	dash_remaining = 0.0
+	velocity.x = 0.0
+	velocity.z = 0.0
+	stop_camera_rotation()
+	update_animation(Vector2.ZERO)
+
 
 func update_animation(input_dir: Vector2) -> void:
+	if stun_remaining > 0.0:
+		sprite.play("Stun")
+		return
 	if is_casting or is_attacking:
 		return
-	if absf(input_dir.x) > absf(input_dir.y):
-		if input_dir.x > 0.0:
+	var camera_direction := Basis(Vector3.UP, camera_pivot.rotation.y)
+	if not input_dir.is_zero_approx():
+		facing_direction = (camera_direction * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
+	var relative_direction := camera_direction.inverse() * facing_direction
+	if absf(relative_direction.x) > absf(relative_direction.z):
+		if relative_direction.x > 0.0:
 			facing = "R"
 		else:
 			facing = "L"
-	elif not input_dir.is_zero_approx():
-		if input_dir.y > 0.0:
+	else:
+		if relative_direction.z > 0.0:
 			facing = "F"
 		else:
 			facing = "B"
@@ -125,12 +168,17 @@ func update_animation(input_dir: Vector2) -> void:
 	sprite.play(animation)
 
 func play_cast_anim() -> void:
+	if stun_remaining > 0.0:
+		return
 	stop_melee_effect()
 	is_casting = true
 	sprite.play("Cast_F")
 
 func play_melee_effect(is_heavy: bool = false) -> void:
+	if stun_remaining > 0.0:
+		return
 	stop_melee_effect()
+	MusicPlayer.play_sword_swing(is_heavy)
 	is_attacking = true
 	sprite.stop()
 	sprite.play("Smash_F" if is_heavy else "Sword_F")
@@ -154,8 +202,13 @@ func stop_cast_anim() -> void:
 	update_animation(input_dir)
 
 func _input(event: InputEvent) -> void:
+	for action in ["move_left", "move_right", "move_forward", "move_back", "jump", "skill_shift", "skill_1", "skill_2", "skill_3"]:
+		if event.is_action_pressed(action):
+			action_number += 1
+	if event is InputEventMouseMotion and rotating_camera:
+		action_number += 1
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_MIDDLE:
-		if event.pressed and can_move:
+		if event.pressed and can_move and stun_remaining == 0.0:
 			previous_mouse_mode = Input.mouse_mode
 			rotating_camera = true
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -174,6 +227,7 @@ func stop_camera_rotation() -> void:
 	if rotating_camera:
 		rotating_camera = false
 		Input.mouse_mode = previous_mouse_mode
+		update_rotation_indicator()
 
 
 func _notification(what: int) -> void:

@@ -35,6 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://cskftbc4ropss" path="res://Assets/2D/Entities/MC/Front/f_smash_3.png" id="23_q1ebp"]
 [ext_resource type="Texture2D" uid="uid://dwsmndtuef3h8" path="res://Assets/2D/Entities/MC/Front/f_smash_4.png" id="24_cpu32"]
 [ext_resource type="Texture2D" uid="uid://donesy8tn6dyd" path="res://Assets/2D/Entities/MC/Left/L_Walk_4.png" id="24_oiw5a"]
+[ext_resource type="Texture2D" uid="uid://dcnbu7sl1tvye" path="res://Assets/2D/Entities/MC/Stun.png" id="25_5vsx7"]
 [ext_resource type="Texture2D" uid="uid://c0exnir8ubyra" path="res://Assets/2D/Entities/MC/Right/R_Walk_1.png" id="25_o3qpv"]
 [ext_resource type="Texture2D" uid="uid://b5s6bgsab6npv" path="res://Assets/2D/Entities/MC/Front/f_slice_1.png" id="25_p13j7"]
 [ext_resource type="Texture2D" uid="uid://bmlbn0hwr0c6p" path="res://Assets/2D/Entities/MC/Right/R_Walk_2.png" id="26_6gfrf"]
@@ -162,6 +163,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("25_5vsx7")
+}],
+"loop": 1,
+"name": &"Stun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("25_p13j7")
 }, {
 "duration": 1.0,
@@ -271,9 +280,7 @@ billboard = 2
 shaded = true
 alpha_cut = 1
 sprite_frames = SubResource("SpriteFrames_mxsx2")
-animation = &"Smash_F"
-frame = 3
-frame_progress = 1.0
+animation = &"Stun"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1428352168]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.054618835, 0.78294444, 0)
@@ -306,8 +313,6 @@ texture = ExtResource("30_ww1br")
 
 [node name="RotationIndicator" type="Sprite3D" parent="." unique_id=831538514]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0.043447264, 0)
-flip_v = true
 modulate = Color(0.21568628, 1, 0.10980392, 0.78431374)
 axis = 1
-billboard = 2
 texture = ExtResource("31_f0c7e")

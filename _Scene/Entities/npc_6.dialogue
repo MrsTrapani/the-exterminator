@@ -1,23 +1,12 @@
 ~ start
-if GameState.boss_1_killed
-	Pinoko the Farmer: “Well, howdy there, stranger! Don’t believe I’ve seen your face ’round these parts before!”
-	Pinoko tips her straw hat and smiles warmly.
-	Pinoko the Farmer: “The name’s Pinoko! And if the fields, crops, and dirt-covered boots didn’t give it away, you’re standing on my farm! Ha ha!”
-	Pinoko the Farmer: “That’s right! Just about every fruit and vegetable in this village comes straight from these very fields!”
-	Pinoko the Farmer: “Tomatoes, potatoes, carrots, you name it! If it grows in the ground, chances are I’ve got my hands in it!”
-	She proudly gestures toward her crops.
-	Pinoko the Farmer: “Y’know, I’ve always believed that soil is the source of life. Everything that grows, everything that lives, owes a little something to the earth beneath our feet.”
-	Pinoko the Farmer: “Treat the soil with kindness, and it’ll return the favor tenfold! That’s what I always say!”
-	Her eyes suddenly light up.
-	Pinoko the Farmer: “Oh! And speaking of good things, have you heard about our legendary Pach Sandwiches?!”
-	Pinoko the Farmer: “Me and Bach, the village baker, teamed up to make the finest sandwiches this side of the kingdom!”
-	Pinoko the Farmer: “I grow the freshest ingredients, and Bach bakes the most wonderful bread you’ve ever tasted! That sourdough starter of his, Sou, is something special, I tell ya!”
-	Pinoko the Farmer: “Together, we make sandwiches so good, folks swear they feel stronger after just one bite! Ha ha!”
-	Pinoko the Farmer: “Anyway, if you ever need fresh ingredients, seeds, or just a friendly face, you know where to find me!”
-	Pinoko the Farmer: “And don’t you dare leave this village without trying one of our famous Pach Sandwiches!”
-	She waves cheerfully before returning to her crops.
-	Pinoko the Farmer: “Remember, sugar! Good things take time to grow, so keep your roots strong and your belly full!”
-	Pinoko the Farmer: “Happy farming!”
+if GameState.boss_2_killed
+	Pinoko the Farmer: Nothing grows toward the sun anymore. All the roots point to the ruins.
+	Pinoko the Farmer: I tried pulling one out. It had fingers.
+	Pinoko the Farmer: Go on, spellblade. Follow them. They are waiting.
+elif GameState.boss_1_killed
+	Pinoko the Farmer: Well, would you look at that! The shadow on my sundial finally moved!
+	Pinoko the Farmer: You have done this village a good turn, spellblade. I might get a proper harvest after all.
+	Pinoko the Farmer: Though the roots keep growing toward the old library. Cannot explain that one.
 else
 	Pinoko the Farmer: “Well, howdy there, stranger! Don’t believe I’ve seen your face ’round these parts before!”
 	Pinoko tips her straw hat and smiles warmly.
@@ -37,5 +26,4 @@ else
 	She waves cheerfully before returning to her crops.
 	Pinoko the Farmer: “Remember, sugar! Good things take time to grow, so keep your roots strong and your belly full!”
 	Pinoko the Farmer: “Happy farming!”
-
 => END

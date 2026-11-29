@@ -124,13 +124,12 @@ script = ExtResource("1_vik2e")
 max_health = 18000.0
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1738729019]
+pixel_size = 0.010000000000
 process_priority = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07097101, 1.8489742, 0)
 billboard = 2
 sprite_frames = SubResource("SpriteFrames_mxsx2")
-animation = &"dead"
-frame = 4
-frame_progress = 1.0
+animation = &"cast"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=793039375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5063076, 0)

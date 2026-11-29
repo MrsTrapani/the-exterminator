@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ckl2l0mwis2pk"
+path="res://.godot/imported/Explosion sound effect - bomb sound - boom sound.mp3-250d2aedf74596a6438598ae7b8d2ed2.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/SFX/Explosion sound effect - bomb sound - boom sound.mp3"
+dest_files=["res://.godot/imported/Explosion sound effect - bomb sound - boom sound.mp3-250d2aedf74596a6438598ae7b8d2ed2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

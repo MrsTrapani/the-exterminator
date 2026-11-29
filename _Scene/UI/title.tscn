@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://ctt3xy11i6xm3"]
+
+[ext_resource type="Texture2D" uid="uid://b64hmwgpkrqul" path="res://Assets/Screenshot 2026-11-27 073917.png" id="1_a3t0w"]
+[ext_resource type="Script" uid="uid://c4bxw7ylj4pwr" path="res://Scripts/UI/title.gd" id="1_dq6aq"]
+[ext_resource type="Texture2D" uid="uid://x8elgr24cvcs" path="res://Assets/2D/Entities/MC/Back/B_Idle_1.png" id="2_sxpyc"]
+[ext_resource type="Texture2D" uid="uid://ptvux41j63lr" path="res://Assets/2D/Entities/MC/Back/B_Idle_2.png" id="3_nxjf3"]
+[ext_resource type="Texture2D" uid="uid://dqs54jqsdrfeg" path="res://Assets/2D/Entities/MC/Back/B_Idle_3.png" id="4_rjw37"]
+[ext_resource type="Texture2D" uid="uid://r4dyiq7djrw7" path="res://Assets/screentone.png" id="5_sxpyc"]
+[ext_resource type="Texture2D" uid="uid://b85tqukpifgt8" path="res://Assets/2D/UI/Button/Artboard 32.png" id="6_nnftq"]
+[ext_resource type="Texture2D" uid="uid://c3a78nja07sxs" path="res://Assets/2D/UI/Button/Artboard 32 copy 2.png" id="7_dq6aq"]
+[ext_resource type="Texture2D" uid="uid://c1up2d1macqgv" path="res://Assets/2D/UI/Button/Artboard 32 copy.png" id="8_wipg8"]
+[ext_resource type="FontFile" uid="uid://dw21cnk7vpkf" path="res://Assets/Font/BorderWall.otf" id="9_vq6da"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mxsx2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sxpyc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nxjf3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rjw37")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nxjf3")
+}],
+"loop": 1,
+"name": &"Idle_B",
+"speed": 4.0
+}]
+
+[node name="Title" type="Control" unique_id=1174231956]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dq6aq")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=209889885]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_a3t0w")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=444023634]
+modulate = Color(1, 1, 1, 0.19607843)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_sxpyc")
+expand_mode = 1
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=323989877]
+layout_mode = 0
+offset_right = 380.0
+offset_bottom = 148.0
+
+[node name="ProceedButton" type="TextureButton" parent="." unique_id=1320509537]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -252.0
+offset_top = -715.0
+offset_right = 272.36987
+offset_bottom = -540.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("6_nnftq")
+texture_pressed = ExtResource("7_dq6aq")
+texture_hover = ExtResource("7_dq6aq")
+texture_disabled = ExtResource("8_wipg8")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ProceedButton" unique_id=598142156]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -228.5
+offset_top = -65.0
+offset_right = 228.5
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.30980393, 0.011764706, 0.050980393, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("9_vq6da")
+theme_override_font_sizes/font_size = 60
+text = "Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=440486354]
+position = Vector2(1024, 780)
+sprite_frames = SubResource("SpriteFrames_mxsx2")
+animation = &"Idle_B"
+
+[connection signal="pressed" from="ProceedButton" to="." method="_on_proceed_button_pressed"]

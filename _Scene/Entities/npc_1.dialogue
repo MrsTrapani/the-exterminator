@@ -1,25 +1,12 @@
 ~ start
-if GameState.boss_1_killed
-	Reinhardt the Elderly Man: “Hmm…? Is someone there?”
-	Reinhardt slowly turns his head toward you.
-	Reinhardt the Elderly Man: “Ahh, there you are! Forgive me, these old eyes aren’t quite what they used to be. Heh heh!”
-	Reinhardt the Elderly Man: “Age certainly has a way of catching up with you, doesn’t it? The eyes grow weary, the bones grow stiff, and the memory… well, let’s just say I remember being young!”
-	He chuckles softly.
-	Reinhardt the Elderly Man: “Ah, where are my manners? The name’s Reinhardt. Pleasure to make your acquaintance, young one.”
-	Reinhardt the Elderly Man: “Me? Oh, I’m just enjoying this beautiful sunny day. Nothing quite like the warmth of the sun on these old bones.”
-	Reinhardt the Elderly Man: “I tell you, I’ve traveled far and wide in my younger days, but there’s something about the sunshine in this village… A warmth unlike anywhere else in the world.”
-	He closes his eyes, enjoying the gentle breeze.
-	Reinhardt the Elderly Man: “I’ve lived here all my life, you know. Seen many faces come and go, watched the seasons change, and witnessed more than my fair share of strange happenings.”
-	His expression grows serious.
-	Reinhardt the Elderly Man: “Let me give you a little advice, young one…”
-	Reinhardt the Elderly Man: “Not everything in this world is quite as it seems. And this little village of ours is no exception.”
-	Reinhardt the Elderly Man: “Keep your eyes open, your wits about you, and never take things at face value.”
-	He leans back, smiling faintly.
-	Reinhardt the Elderly Man: “After all, you don’t live to be my age by wandering about all willy-nilly! Heh heh!”
-	Reinhardt the Elderly Man: “Now then, if you don’t mind, I think I’ll enjoy a little more of this sunshine.”
-	Reinhardt the Elderly Man: “Take care of yourself, young one. And remember… sometimes the things worth noticing are the things nobody else seems to see.”
-
-
+if GameState.boss_2_killed
+	Reinhardt the Elderly Man: No sunshine today, young one. No need for these old eyes anymore.
+	Reinhardt the Elderly Man: Come to the ruins. They are waiting for you.
+	Reinhardt the Elderly Man: You have done everything they asked. There is only one little thing left.
+elif GameState.boss_1_killed
+	Reinhardt the Elderly Man: The Timekeeper has fallen? These old bones felt the very moment his clock stopped.
+	Reinhardt the Elderly Man: You have earned a rest, young one. Though I fear the old library has not finished its story yet.
+	Reinhardt the Elderly Man: Do be careful what you read there. Some stories would rather keep their endings.
 else
 	Reinhardt the Elderly Man: “Hmm…? Is someone there?”
 	Reinhardt slowly turns his head toward you.

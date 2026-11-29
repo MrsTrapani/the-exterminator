@@ -24,14 +24,51 @@
 [ext_resource type="Texture2D" uid="uid://28dghi5e4pck" path="res://Assets/2D/Icons/Inputs/UI_Input_Keyboard_WSAD.png" id="22_xnxfg"]
 [ext_resource type="Texture2D" uid="uid://d06yrh4ysfv7m" path="res://Assets/2D/Icons/Inputs/UI_Input_Keyboard_Mouse.png" id="23_j16di"]
 [ext_resource type="Texture2D" uid="uid://ch82tp8rk446x" path="res://Assets/2D/UI/Speech/bubble_2.png" id="24_d3x3m"]
+[ext_resource type="PackedScene" uid="uid://ml8yo6qnr4ii" path="res://_Scene/UI/boss_intro_ui.tscn" id="25_35uef"]
 
 [sub_resource type="Environment" id="Environment_mxsx2"]
 background_mode = 2
 sky = ExtResource("3_qylmw")
 ambient_light_source = 3
 adjustment_enabled = true
-adjustment_brightness = 1.2
 adjustment_saturation = 1.2
+
+[sub_resource type="Animation" id="Animation_35uef"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 10.63542, 13.6209955)]
+}
+
+[sub_resource type="Animation" id="Animation_pn5ke"]
+resource_name = "camera_pan"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 7, 28), Vector3(0, 7, 13)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gffer"]
+_data = {
+&"RESET": SubResource("Animation_35uef"),
+&"camera_pan": SubResource("Animation_pn5ke")
+}
 
 [node name="Test" type="Node3D" unique_id=733729080 node_paths=PackedStringArray("loadout_ui")]
 script = ExtResource("1_pquh0")
@@ -47,7 +84,7 @@ card_scene = ExtResource("2_vj45a")
 environment = SubResource("Environment_mxsx2")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1486187999]
-transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, 0, 5.6572695, 0)
+transform = Transform3D(0.70710677, -0.45451945, 0.5416752, 0, 0.76604444, 0.6427876, -0.70710677, -0.45451945, 0.5416752, 0, 5.6572695, 0)
 
 [node name="Player" parent="." unique_id=730588806 instance=ExtResource("5_gteq8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15619452, 0.40863693, 1.5552801)
@@ -260,3 +297,14 @@ autowrap_mode = 2
 [node name="Loadout" parent="UI" unique_id=1300223285 instance=ExtResource("17_wrsqx")]
 visible = false
 layout_mode = 1
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1343681294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.63542, 13.6209955)
+
+[node name="BossIntroUI" parent="." unique_id=959201266 node_paths=PackedStringArray("player") instance=ExtResource("25_35uef")]
+t_map_name = "The Desperate Cry"
+t_boss_name = "Village Everwood"
+player = NodePath("../Player")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1149113282]
+libraries/ = SubResource("AnimationLibrary_gffer")

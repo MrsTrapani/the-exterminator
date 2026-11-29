@@ -131,6 +131,7 @@ func _ready() -> void:
 	reset_colour()
 
 func play_explosions() -> void:
+	MusicPlayer.play_explosion()
 	for i in range(all_numbers.size()):
 		if all_numbers[i].get_node("DangerZone/CollisionShape3D").disabled:
 			continue

@@ -43,6 +43,7 @@ func start_mechanic(roll: int = 0) -> void:
 	is_running = false
 
 func resolve_mechanic(roll: int) -> void:
+	MusicPlayer.play_clock_chime()
 	hide_warning()
 	ring_explosion.stop_effect()
 	torus_explosion.stop_effect()

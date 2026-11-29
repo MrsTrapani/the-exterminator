@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="BattleResource" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/battle_resource.gd" id="1_battle"]
+
+[resource]
+script = ExtResource("1_battle")
+line = Array[String](["003,SpilledInk", "012,WingStrike", "021,Dragon", "031,Medusa", "041,Basilisk", "051,Tiltilation", "061,BookmarkSlice", "068,SpilledInk", "078,WingStrike", "087,SpilledInk", "097,OnceUponAWingStrike", "110,Tiltilation", "121,OnceUponATime", "132,BookmarkSlice", "141,ASatisfyingEnd", "176,Dragon", "186,WingStrike", "196,SpilledInk", "206,Medusa", "216,BookmarkSlice", "224,OnceUponAWingStrike", "237,Tiltilation", "246,SpilledInk", "256,OnceUponAWingStrike", "272,Afterwords"])

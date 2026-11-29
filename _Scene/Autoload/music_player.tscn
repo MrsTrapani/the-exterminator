@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bf6i2wtwxdbk8"]
+
+[ext_resource type="Script" uid="uid://dmfhkiimwoepa" path="res://Scripts/Autoload/music_player.gd" id="1_script"]
+[ext_resource type="AudioStream" uid="uid://di4cds73hefht" path="res://Assets/Audio/BGM/Spell Blade Village theme for game jam.mp3" id="2_wkae7"]
+[ext_resource type="AudioStream" uid="uid://bf4mds20gm0pk" path="res://Assets/Audio/BGM/Spell Blade Village gets creepier.mp3" id="3_sojcb"]
+[ext_resource type="AudioStream" uid="uid://b40rpl076ccs0" path="res://Assets/Audio/BGM/Spell Blade Boss 1 less mb.mp3" id="4_645oc"]
+[ext_resource type="AudioStream" uid="uid://5l71xdokpxa" path="res://Assets/Audio/BGM/Spell Blade Second Boss Music less Data.mp3" id="5_2al2r"]
+[ext_resource type="AudioStream" uid="uid://bmp3a4vv5328e" path="res://Assets/Audio/SFX/SpellBlade Click Ticking.wav" id="6_audio"]
+[ext_resource type="AudioStream" uid="uid://c8c81njnrhipw" path="res://Assets/Audio/SFX/SpellBlade Dialogue confirmed.wav" id="7_audio"]
+[ext_resource type="AudioStream" uid="uid://yv55dp77b3y5" path="res://Assets/Audio/SFX/SpellBlade Information or Item received Item Received.wav" id="8_audio"]
+[ext_resource type="AudioStream" uid="uid://dgw6jo2ql4y5s" path="res://Assets/Audio/SFX/SpellBlade Clock Going off.wav" id="9_audio"]
+[ext_resource type="AudioStream" uid="uid://ckl2l0mwis2pk" path="res://Assets/Audio/SFX/Explosion sound effect - bomb sound - boom sound.mp3" id="10_audio"]
+[ext_resource type="AudioStream" uid="uid://co6xnkmi87166" path="res://Assets/Audio/SFX/Spellblade SFX Sword Swing 1.wav" id="11_audio"]
+[ext_resource type="AudioStream" uid="uid://bua3igj7a8hx" path="res://Assets/Audio/SFX/Spellblade SFX Sword Swing 2.wav" id="12_audio"]
+[ext_resource type="AudioStream" uid="uid://danctfo8d7wbu" path="res://Assets/Audio/SFX/Spellblade SFX Sword Swing 3.wav" id="13_audio"]
+[ext_resource type="AudioStream" uid="uid://elmf8u2qquhu" path="res://Assets/Audio/SFX/Spellblade SFX Sword Swing 4.wav" id="14_audio"]
+[ext_resource type="AudioStream" uid="uid://lps3vywg8lok" path="res://Assets/Audio/SFX/Spellblade SFX Sword Swing 5.wav" id="15_audio"]
+[ext_resource type="AudioStream" uid="uid://cxjlx2cref47r" path="res://Assets/Audio/SFX/Spellblade SFX Sword Swing 6.wav" id="16_audio"]
+[ext_resource type="AudioStream" uid="uid://cgy58dm177nad" path="res://Assets/Audio/SFX/GS Grass Steps 1.wav" id="17_audio"]
+[ext_resource type="AudioStream" uid="uid://drnpvswl6kjf8" path="res://Assets/Audio/SFX/GS Grass Steps 2.wav" id="18_audio"]
+[ext_resource type="AudioStream" uid="uid://d2tcq24nhhiti" path="res://Assets/Audio/SFX/GS Grass Steps 3.wav" id="19_audio"]
+[ext_resource type="AudioStream" uid="uid://bchw6blu024jd" path="res://Assets/Audio/SFX/GS Grass Steps 4.wav" id="20_audio"]
+[ext_resource type="AudioStream" uid="uid://npnrp0jj04we" path="res://Assets/Audio/SFX/GS Grass Steps 5.wav" id="21_audio"]
+[ext_resource type="AudioStream" uid="uid://m45ifgeu687w" path="res://Assets/Audio/SFX/GS Grass Steps 6.wav" id="22_audio"]
+[ext_resource type="AudioStream" uid="uid://cxik6g8xnkcqk" path="res://Assets/Audio/SFX/GS Grass Steps 7.wav" id="23_audio"]
+[ext_resource type="AudioStream" uid="uid://0k8dcuw14alr" path="res://Assets/Audio/SFX/Wood 1.wav" id="24_audio"]
+[ext_resource type="AudioStream" uid="uid://bn3a1r7amvr7s" path="res://Assets/Audio/SFX/Wood 2.wav" id="25_audio"]
+[ext_resource type="AudioStream" uid="uid://ci61u2pw8dml1" path="res://Assets/Audio/SFX/Wood 3.wav" id="26_audio"]
+[ext_resource type="AudioStream" uid="uid://de3p28dtlc4c4" path="res://Assets/Audio/SFX/Wood 4.wav" id="27_audio"]
+[ext_resource type="AudioStream" uid="uid://clunbcen4lyih" path="res://Assets/Audio/SFX/Wood 6.wav" id="28_audio"]
+[ext_resource type="AudioStream" uid="uid://s7ihjyu3qt4d" path="res://Assets/Audio/SFX/Wood 7.wav" id="29_audio"]
+
+[node name="MusicPlayer" type="Node" unique_id=282133451]
+process_mode = 3
+script = ExtResource("1_script")
+main_music = ExtResource("2_wkae7")
+corrupted_music = ExtResource("3_sojcb")
+stage_music = ExtResource("4_645oc")
+library_music = ExtResource("5_2al2r")
+ui_hover = ExtResource("6_audio")
+button_click = ExtResource("7_audio")
+dialogue_confirmed = ExtResource("7_audio")
+item_received = ExtResource("8_audio")
+clock_tick = ExtResource("6_audio")
+clock_chime = ExtResource("9_audio")
+explosion = ExtResource("10_audio")
+sword_swings = Array[AudioStream]([ExtResource("11_audio"), ExtResource("12_audio"), ExtResource("13_audio"), ExtResource("14_audio"), ExtResource("15_audio"), ExtResource("16_audio")])
+grass_steps = Array[AudioStream]([ExtResource("17_audio"), ExtResource("18_audio"), ExtResource("19_audio"), ExtResource("20_audio"), ExtResource("21_audio"), ExtResource("22_audio"), ExtResource("23_audio")])
+wood_steps = Array[AudioStream]([ExtResource("24_audio"), ExtResource("25_audio"), ExtResource("26_audio"), ExtResource("27_audio"), ExtResource("28_audio"), ExtResource("29_audio")])
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1465445865]
+volume_db = -7.5
+
+[node name="SFX" type="AudioStreamPlayer" parent="." unique_id=1310542980]
+volume_db = -10.0
+max_polyphony = 2
+
+[node name="SFX2" type="AudioStreamPlayer" parent="." unique_id=1638542782]
+process_mode = 1
+volume_db = -10.0
+max_polyphony = 4
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="." unique_id=582637230]
+process_mode = 1
+volume_db = -10.0

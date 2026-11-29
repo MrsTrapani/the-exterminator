@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://p2xpsrav0mds" path="res://Scripts/UI/battle_ui.gd" id="1_60ht8"]
 [ext_resource type="PackedScene" uid="uid://jua8rex5olek" path="res://_Scene/Upgrades/skill_icon.tscn" id="1_c6eje"]
 [ext_resource type="Texture2D" uid="uid://c15hapupsuoiv" path="res://Assets/2D/Icons/Inputs/UI_Input_Keyboard_Shift.png" id="2_32bma"]
+[ext_resource type="Texture2D" uid="uid://d3qq5p1jli3q5" path="res://Assets/2D/Entities/Boss_2/icon.png" id="3_he1wu"]
 [ext_resource type="Texture2D" uid="uid://waj67scxxm0f" path="res://Assets/2D/Icons/Inputs/UI_Input_Keyboard_1.png" id="3_xhqch"]
 [ext_resource type="Texture2D" uid="uid://b5ks6yhten5cr" path="res://Assets/2D/Icons/Inputs/UI_Input_Keyboard_2.png" id="4_m4o2x"]
 [ext_resource type="Texture2D" uid="uid://vd7626ur31my" path="res://Assets/2D/Icons/Inputs/UI_Input_Keyboard_3.png" id="5_ow4qa"]
@@ -17,8 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://c1up2d1macqgv" path="res://Assets/2D/UI/Button/Artboard 32 copy.png" id="14_ldc1w"]
 [ext_resource type="Texture2D" uid="uid://dhjqog3v4o4es" path="res://Assets/2D/UI/Bar/Artboard 42.png" id="16_ldc1w"]
 [ext_resource type="Texture2D" uid="uid://brtlqv1vqfcvs" path="res://Assets/2D/UI/Speech/speech_bubble_1.png" id="17_v6811"]
-[ext_resource type="Texture2D" uid="uid://bqltgs8dxb5tb" path="res://Assets/2D/Entities/Boss_1/idle_1.png" id="18_duki4"]
 [ext_resource type="Texture2D" uid="uid://53i1au6o5x1b" path="res://Assets/2D/Icons/Skills/SkillBorder.png" id="19_duki4"]
+[ext_resource type="Texture2D" uid="uid://bfy8hy6y7soji" path="res://Assets/2D/Entities/Boss_1/icon.png" id="19_he1wu"]
 
 [node name="BattleUI" type="Control" unique_id=1684835331]
 layout_mode = 3
@@ -29,6 +30,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_60ht8")
+clockwork_icon = ExtResource("19_he1wu")
+owl_icon = ExtResource("3_he1wu")
 
 [node name="SkillBar" type="HBoxContainer" parent="." unique_id=1018800594]
 layout_mode = 1
@@ -539,7 +542,6 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="BossSpeech" type="TextureRect" parent="." unique_id=663902892]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -563,11 +565,11 @@ offset_bottom = 93.0
 
 [node name="TextureRect" type="TextureRect" parent="BossSpeech/BossIcon" unique_id=1502669823]
 layout_mode = 0
-offset_left = -44.0
-offset_top = -4.0
-offset_right = 135.0
-offset_bottom = 175.0
-texture = ExtResource("18_duki4")
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 89.0
+offset_bottom = 89.0
+texture = ExtResource("19_he1wu")
 expand_mode = 1
 
 [node name="BossIcon2" type="TextureRect" parent="BossSpeech/BossIcon" unique_id=1929305518]

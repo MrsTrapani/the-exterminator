@@ -121,6 +121,7 @@ func advance_to_hour(target_hour: int) -> void:
 		if cancelled:
 			return
 		hour_hand.rotation_degrees.y = -rotation_start - (rotation_step * (hour - 1))
+		MusicPlayer.play_clock_tick()
 		if hour < target_hour:
 			await get_tree().create_timer(hour_step_interval, false).timeout
 

@@ -1,6 +1,12 @@
 extends Control
 
 @export var player: CharacterBody3D
+@export var boss: CharacterBody3D
+@export var clockwork_icon: Texture2D
+@export var owl_icon: Texture2D
+
+enum BossType { CLOCK,OWL }
+@export var boss_type: BossType
 
 @onready var tutorial: Control = $Tutorial
 
@@ -15,6 +21,7 @@ extends Control
 @onready var cd_4: Label = $SkillBar/Icon4/CD
 @onready var cd_labels: Array[Label] = [cd_1, cd_2, cd_3, cd_4]
 
+@onready var boss_icon: TextureRect = $BossSpeech/BossIcon/TextureRect
 @onready var hp_bar: TextureProgressBar = $HPBar
 @onready var cast_bar: TextureProgressBar = $CastBar
 @onready var boss_cast_bar: TextureProgressBar = $BossCastBar
@@ -22,10 +29,9 @@ extends Control
 @onready var error: Label = $Error
 @onready var cast_bar_label: Label = $BossCastBar/Label
 @onready var game_over: Control = $GameOver
-@onready var battle_manager: Node = $"../BattleManager"
+@onready var battle_manager: Node = get_node_or_null("../BattleManager")
 @onready var player_cast_label: Label = $CastBar/Label
 @onready var boss_hp_bar: TextureProgressBar = $BossHPBar
-@onready var boss: CharacterBody3D = $"../Boss1"
 @onready var battle_start: Label = $BattleStart
 
 @onready var boss_speech: TextureRect = $BossSpeech
@@ -42,12 +48,23 @@ var boss_cast_tween: Tween
 var speech_number: int = 0
 
 func _ready() -> void:
+	if boss == null:
+		boss = get_node_or_null("../Boss1")
+	if battle_manager == null:
+		battle_manager = get_parent()
+	if boss_type == BossType.CLOCK:
+		boss_icon.texture = clockwork_icon
+	if boss_type == BossType.OWL:
+		boss_icon.texture = owl_icon
 	boss_speech.hide()
 	battle_start.hide()
 	cast_bar.hide()
 	cast_bar.step = 0.0
-	boss_hp_bar.max_value = boss.max_health
-	boss_hp_bar.value = boss.current_health
+	if is_instance_valid(boss):
+		boss_hp_bar.max_value = boss.max_health
+		boss_hp_bar.value = boss.current_health
+	else:
+		boss_hp_bar.hide()
 	SignalHub.boss_health_changed.connect(update_boss_health)
 	boss_cast_bar.hide()
 	boss_cast_label.hide()
@@ -143,7 +160,8 @@ func update_health() -> void:
 	hp_bar.value = player.current_health
 
 func update_boss_health() -> void:
-	boss_hp_bar.value = boss.current_health
+	if is_instance_valid(boss):
+		boss_hp_bar.value = boss.current_health
 
 func start_player_cast(skill_name: String, duration: float) -> void:
 	player_cast_label.text = skill_name
@@ -168,6 +186,9 @@ func stop_boss_cast() -> void:
 	boss_cast_label.hide()
 
 func player_died() -> void:
+	MusicPlayer.stop_bgm()
+	MusicPlayer.stop_sfx2()
+	MusicPlayer.stop_footsteps()
 	stop_boss_cast()
 	if get_tree().root.has_node("BattleFade"):
 		return

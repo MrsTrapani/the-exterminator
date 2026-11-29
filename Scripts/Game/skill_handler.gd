@@ -2,9 +2,10 @@ extends Node
 
 @export var battle_ui: Control
 @export var cooldown_message: String
+@export var boss: CharacterBody3D
+@export var requires_boss_intro: bool = true
 
 @onready var player: CharacterBody3D = $"../Player"
-@onready var boss: CharacterBody3D = $"../Boss1"
 @onready var melee_zone: Area3D = $"../MeleeZone"
 @onready var range_zone: Area3D = $"../RangeZone"
 
@@ -22,6 +23,8 @@ var dot_remaining: float = 0.0
 var dot_tick_remaining: float = 0.0
 
 func _ready() -> void:
+	if boss == null:
+		boss = get_node_or_null("../Boss1")
 	SignalHub.player_died.connect(stop_skills)
 	SignalHub.boss_died.connect(stop_skills)
 
@@ -39,7 +42,9 @@ func _input(event: InputEvent) -> void:
 			use_skill(i)
 
 func use_skill(index: int) -> void:
-	if player.is_dead or boss.is_dead or not player.can_move or not GameState.boss1_intro_seen:
+	if player.is_dead or (is_instance_valid(boss) and boss.is_dead) or not player.can_move or player.stun_remaining > 0.0:
+		return
+	if requires_boss_intro and not GameState.boss1_intro_seen:
 		return
 	if index < 0 or index >= GameState.skills.size() or index >= battle_ui.cooldowns.size():
 		return
@@ -67,12 +72,16 @@ func use_skill(index: int) -> void:
 		cast_position = player.global_position
 		battle_ui.start_player_cast(skill.skill_name, duration)
 		player.play_cast_anim()
+		player.face_target(boss)
 	else:
 		apply_skill(skill, index)
 
 func target_available(skill: SkillResource) -> bool:
 	if skill.skill_range == GameDictionary.AtkRange.SELF:
 		return true
+	if not is_instance_valid(boss):
+		battle_ui.update_error("Select a target first!")
+		return false
 	if not boss.is_selected:
 		battle_ui.update_error("Select the boss first!")
 		return false
@@ -86,13 +95,13 @@ func player_is_moving() -> bool:
 	return not Input.get_vector("move_left", "move_right", "move_forward", "move_back").is_zero_approx() or Input.is_action_pressed("jump") or Vector2(player.velocity.x, player.velocity.z).length() > 0.1 or player.dash_remaining > 0.0
 
 func _physics_process(delta: float) -> void:
-	if player.is_dead or boss.is_dead:
+	if player.is_dead or (is_instance_valid(boss) and boss.is_dead):
 		return
 	if buff_remaining > 0.0:
 		buff_remaining = maxf(0.0, buff_remaining - delta)
 		if buff_remaining == 0.0:
 			damage_multiplier = 1.0
-	if dot_remaining > 0.0:
+	if dot_remaining > 0.0 and is_instance_valid(boss):
 		var dot_delta := minf(delta, dot_remaining)
 		dot_remaining = maxf(0.0, dot_remaining - dot_delta)
 		dot_tick_remaining -= dot_delta
@@ -103,7 +112,7 @@ func _physics_process(delta: float) -> void:
 				return
 	if not is_casting:
 		return
-	if not player.can_move or player_is_moving() or not player.is_on_floor() or player.global_position.distance_to(cast_position) > 0.02:
+	if not player.can_move or player.stun_remaining > 0.0 or player_is_moving() or not player.is_on_floor() or player.global_position.distance_to(cast_position) > 0.02:
 		cancel_cast()
 		return
 	if not target_available(casting_skill):
@@ -133,12 +142,16 @@ func apply_skill(skill: SkillResource, index: int) -> void:
 			dot_remaining = skill.effect_duration
 			dot_tick_remaining = maxf(0.01, skill.tick_interval)
 		SkillResource.SkillEffect.RESET_COOLDOWNS:
+			MusicPlayer.play_item_received()
 			battle_ui.reset_other_cooldowns(index)
 		SkillResource.SkillEffect.DASH:
 			player.dash(skill.dash_distance)
 		SkillResource.SkillEffect.DAMAGE_BUFF:
+			MusicPlayer.play_item_received()
 			damage_multiplier = skill.damage_multiplier
 			buff_remaining = skill.effect_duration
+	if skill.skill_range != GameDictionary.AtkRange.SELF and is_instance_valid(boss):
+		player.face_target(boss)
 
 func cancel_cast(show_message: bool = true) -> void:
 	if not is_casting:

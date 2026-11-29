@@ -25,6 +25,7 @@ var death_sequence_started: bool = false
 
 
 func _ready() -> void:
+	MusicPlayer.play_stage_music()
 	SignalHub.boss_died.connect(play_death_sequence)
 	pause_ui.hide()
 	if debug and GameState.skills.is_empty():
@@ -36,13 +37,20 @@ func _ready() -> void:
 		await SignalHub.battle_loading_finished
 		battle_ui.player.can_move = true
 	if not GameState.boss1_intro_seen:
-		camera_3d.current = true
+		player.can_move = false
+		player.velocity = Vector3.ZERO
+		player.stop_camera_rotation()
+		camera_3d.make_current()
 		battle_ui.hide()
+		var duration := animation_player.get_animation("boss_intro").length
 		animation_player.play("boss_intro")
-		await boss_intro_ui.play_boss_info_anim()
+		await boss_intro_ui.play_boss_info_anim(duration)
+		if animation_player.is_playing():
+			await animation_player.animation_finished
 		battle_ui.show()
-		camera_3d.current = false
+		player.camera.make_current()
 		GameState.boss1_intro_seen = true
+		player.can_move = not get_tree().root.has_node("BattleFade")
 	if not GameState.boss_1_tutorial_seen:
 		battle_ui.show_tutorial()
 	if GameState.boss_1_tutorial_seen:
@@ -63,6 +71,8 @@ func play_death_sequence() -> void:
 		return
 	GameState.boss_1_killed = true
 	death_sequence_started = true
+	MusicPlayer.stop_bgm()
+	MusicPlayer.stop_sfx2()
 	player.can_move = false
 	player.velocity = Vector3.ZERO
 	player.stop_camera_rotation()

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bk0cfjpldkde1"]
+
+[ext_resource type="Texture2D" uid="uid://32221sq52wrq" path="res://Assets/2D/UI/Books/quill.png" id="1_uotka"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_uotka"]
+top_radius = 5.0
+bottom_radius = 5.0
+height = 0.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_uotka"]
+height = 3.4848633
+radius = 5.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_opvjc"]
+top_radius = 2.0
+bottom_radius = 2.0
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y2nn0"]
+transparency = 1
+albedo_color = Color(4.238373, 1.2038693, 0, 0.39215687)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4t6qk"]
+height = 3.4848633
+radius = 2.0
+
+[node name="quill" type="Node3D" unique_id=1419668947]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=298123721]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 2.5516827, 4.689419, 0)
+texture = ExtResource("1_uotka")
+
+[node name="Ink" type="MeshInstance3D" parent="." unique_id=995339227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("CylinderMesh_uotka")
+
+[node name="Area3D" type="Area3D" parent="Ink" unique_id=66679264]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ink/Area3D" unique_id=1337610236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74243176, 0)
+shape = SubResource("CylinderShape3D_uotka")
+
+[node name="DangerZone" type="MeshInstance3D" parent="." unique_id=969717302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("CylinderMesh_opvjc")
+surface_material_override/0 = SubResource("StandardMaterial3D_y2nn0")
+
+[node name="Area3D" type="Area3D" parent="DangerZone" unique_id=943335299]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DangerZone/Area3D" unique_id=891999669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74243176, 0)
+shape = SubResource("CylinderShape3D_4t6qk")

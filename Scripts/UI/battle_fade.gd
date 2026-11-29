@@ -27,7 +27,8 @@ func reset_battle() -> void:
 	tween = create_tween()
 	tween.tween_property(black, "color:a", 0.0, fade_time)
 	await tween.finished
-	if not player.is_dead and (battle_ui == null or not battle_ui.tutorial.visible):
+	var intro: Control = tree.current_scene.get_node_or_null("BossIntroUI")
+	if not player.is_dead and (battle_ui == null or not battle_ui.tutorial.visible) and (intro == null or not intro.is_spinning):
 		player.can_move = true
 	queue_free()
 
@@ -55,6 +56,7 @@ func return_to_village(duration: float = 2.0) -> void:
 	player.can_move = false
 	player.set_physics_process(false)
 	await fade_in(duration)
-	player.can_move = true
+	var intro: Control = tree.current_scene.get_node_or_null("BossIntroUI")
+	player.can_move = intro == null or not intro.is_spinning
 	player.set_physics_process(true)
 	queue_free()

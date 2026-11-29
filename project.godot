@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The Exterminator"
-run/main_scene="uid://ckoj8gf8ndm0g"
+run/main_scene="uid://ctt3xy11i6xm3"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -21,6 +21,7 @@ GameDictionary="*uid://cm3om3wvpshgw"
 SignalHub="*uid://bolxvfc4ic8v0"
 DialogueManager="*res://Externals/DialogueManager/dialogue_manager.gd"
 GameState="*uid://cm2g2belw11ol"
+MusicPlayer="*res://_Scene/Autoload/music_player.tscn"
 
 [dialogue_manager]
 
@@ -167,7 +168,7 @@ pause={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://_Scene/Entities/npc_1.dialogue", "res://_Scene/Entities/npc_2.dialogue", "res://_Scene/Entities/npc_3.dialogue", "res://_Scene/Entities/npc_10.dialogue", "res://_Scene/Entities/npc_4.dialogue", "res://_Scene/Entities/npc_5.dialogue", "res://_Scene/Entities/npc_6.dialogue", "res://_Scene/Entities/npc_7.dialogue", "res://_Scene/Entities/npc_8.dialogue", "res://_Scene/Entities/npc_9.dialogue")
+locale/translations_pot_files=PackedStringArray("res://_Scene/Entities/npc_1.dialogue", "res://_Scene/Entities/npc_2.dialogue", "res://_Scene/Entities/npc_3.dialogue", "res://_Scene/Entities/npc_10.dialogue", "res://_Scene/Entities/npc_4.dialogue", "res://_Scene/Entities/npc_5.dialogue", "res://_Scene/Entities/npc_6.dialogue", "res://_Scene/Entities/npc_7.dialogue", "res://_Scene/Entities/npc_8.dialogue", "res://_Scene/Entities/npc_9.dialogue", "res://_Scene/UI/ending.dialogue")
 
 [physics]
 

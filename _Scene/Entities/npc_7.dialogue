@@ -1,13 +1,12 @@
 ~ start
-if GameState.boss_1_killed
-	Old Lady Claire: “Oh, hello there, deary! I don’t believe I’ve seen your face around here before. You must be new!”
-	Old Lady Claire: “Well, welcome, welcome! It’s always lovely to see a fresh face in our little village.”
-	Old Lady Claire: “It’s a quiet place, you know. The kind where nothing much ever seems to happen…”
-	Old Lady Claire: “But, deary, a word of advice from an old woman…”
-	She leans in slightly, lowering her voice.
-	Old Lady Claire: “Not everything here is quite as it seems.”
-	She smiles warmly.
-	Old Lady Claire: “Oh, but don’t let an old woman’s ramblings trouble you! Do enjoy your stay, dear!”
+if GameState.boss_2_killed
+	Old Lady Claire: I set another cup out for you, deary. But the tea has gone cold. Everything has.
+	Old Lady Claire: Never mind. They have something warmer waiting at the ruins.
+	Old Lady Claire: Off you go. We will all be along shortly.
+elif GameState.boss_1_killed
+	Old Lady Claire: You are back, deary! And the ticking has stopped. What a clever little thing you are.
+	Old Lady Claire: I put the kettle on before you left. It is only just begun to boil.
+	Old Lady Claire: Now, if you are going to the library, remember your manners. Its keeper can be terribly particular.
 else
 	Old Lady Claire: “Oh, hello there, deary! I don’t believe I’ve seen your face around here before. You must be new!”
 	Old Lady Claire: “Well, welcome, welcome! It’s always lovely to see a fresh face in our little village.”
@@ -17,5 +16,4 @@ else
 	Old Lady Claire: “Not everything here is quite as it seems.”
 	She smiles warmly.
 	Old Lady Claire: “Oh, but don’t let an old woman’s ramblings trouble you! Do enjoy your stay, dear!”
-
 => END

@@ -1,7 +1,12 @@
 ~ start
-if GameState.boss_1_killed
-	Child: Mum's smiling again! You really did it!
-	Child: She says the others will be so pleased. Who are the others?
+if GameState.boss_2_killed
+	Axel the Blacksmith: The forge is cold. Still, the metal keeps screaming when I strike it.
+	Axel the Blacksmith: Take your blade to the ruins. They asked me to make sure you brought it.
+	Axel the Blacksmith: A sharp edge. A steady hand. Just as we promised them.
+elif GameState.boss_1_killed
+	Axel the Blacksmith: You cut down the Timekeeper? HA! Now THAT is what a properly wielded blade can do!
+	Axel the Blacksmith: Not a scratch on the edge, either. You have been listening to me after all.
+	Axel the Blacksmith: Keep it sharp. Whatever is hiding in that library will not surrender to a stern conversation.
 else
 	Axel the Blacksmith: “Getting a little too hot for you now, isn’t it…? Heh, that’s what I thought…”
 	Axel smirks while inspecting a glowing blade.
@@ -25,5 +30,4 @@ else
 	Axel returns to his anvil, muttering under his breath.
 	Axel the Blacksmith: “Now then… Where were we, my beautiful… er, blade?”
 	Axel the Blacksmith: “OI! YOU’RE STILL HERE?! OFF WITH YOU!”
-
 => END

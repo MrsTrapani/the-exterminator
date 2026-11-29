@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://8y1wo1sb1frt"]
+
+[ext_resource type="Texture2D" uid="uid://jkop28rtl5f2" path="res://Assets/2D/Entities/Boss_2/cast_3.png" id="1_yvcal"]
+[ext_resource type="Texture2D" uid="uid://c3eaqln344byi" path="res://Assets/2D/Entities/Boss_2/cast_4.png" id="2_vv3lw"]
+[ext_resource type="Texture2D" uid="uid://ddouwsta857jc" path="res://Assets/2D/Entities/Boss_2/fly_1.png" id="5_axe30"]
+[ext_resource type="Texture2D" uid="uid://7tuk71voiruo" path="res://Assets/2D/Entities/Boss_2/fly_2.png" id="6_km520"]
+[ext_resource type="Texture2D" uid="uid://wc3t3dinpw4c" path="res://Assets/2D/Entities/Boss_2/fly_3.png" id="7_j4xut"]
+[ext_resource type="Texture2D" uid="uid://c3bwa82agigif" path="res://Assets/2D/Entities/Boss_2/fly_4.png" id="8_hpe4p"]
+[ext_resource type="Texture2D" uid="uid://efx6vbdinlfd" path="res://Assets/2D/Entities/Boss_2/fly_5.png" id="9_2i5eo"]
+[ext_resource type="Texture2D" uid="uid://dlhdfi1nwkat7" path="res://Assets/2D/Entities/Boss_2/fly_6.png" id="10_gjmah"]
+[ext_resource type="Texture2D" uid="uid://dh5yljux3ur5u" path="res://Assets/2D/Entities/Boss_2/fly_7.png" id="11_nd8sv"]
+[ext_resource type="Texture2D" uid="uid://bs2yyevac4h37" path="res://Assets/2D/Entities/Boss_2/cast_1.png" id="12_axe30"]
+[ext_resource type="Texture2D" uid="uid://c2jy45yd1s4da" path="res://Assets/2D/Entities/Boss_2/idle_1.png" id="12_dqtb5"]
+[ext_resource type="Texture2D" uid="uid://c2gyvugiwpkbo" path="res://Assets/2D/Entities/Boss_2/cast_2.png" id="13_km520"]
+[ext_resource type="Texture2D" uid="uid://b05o1b0othch8" path="res://Assets/2D/Entities/Boss_2/idle_2.png" id="13_u3dr4"]
+[ext_resource type="Texture2D" uid="uid://44wmu1tknf7h" path="res://Assets/2D/Entities/Boss_2/atk_left_1.png" id="14_2i5eo"]
+[ext_resource type="Texture2D" uid="uid://d08e811b8bgn8" path="res://Assets/2D/Icons/Gameplay/arrow_indicator.png" id="14_aeib5"]
+[ext_resource type="Texture2D" uid="uid://d4b4oqqf2g0nr" path="res://Assets/2D/Entities/Boss_2/atk_left_2.png" id="15_gjmah"]
+[ext_resource type="Texture2D" uid="uid://cd0njo6rvbyxh" path="res://Assets/2D/Entities/Boss_2/atk_right_1.png" id="16_nd8sv"]
+[ext_resource type="Texture2D" uid="uid://c3dnbhi5rpvpk" path="res://Assets/2D/Entities/Boss_2/atk_right_2.png" id="17_38r5e"]
+
+[ext_resource type="Script" path="res://Scripts/Entities/boss_2.gd" id="30_boss_script"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pnjrc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_yvcal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vv3lw")
+}],
+"loop": 1,
+"name": &"cast",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_dqtb5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_u3dr4")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_axe30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_km520")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_j4xut")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hpe4p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2i5eo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_gjmah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_nd8sv")
+}],
+"loop": 0,
+"name": &"fly",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_axe30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_km520")
+}],
+"loop": 1,
+"name": &"fly_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_dqtb5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_u3dr4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_2i5eo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_gjmah")
+}],
+"loop": 1,
+"name": &"strike_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_nd8sv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_38r5e")
+}],
+"loop": 1,
+"name": &"strike_right",
+"speed": 5.0
+}]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_byo1p"]
+height = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k4fsl"]
+
+[node name="boss2" type="CharacterBody3D" unique_id=1278953861]
+script = ExtResource("30_boss_script")
+input_ray_pickable = false
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=886136771]
+pixel_size = 0.013020833333
+process_priority = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07097101, 1.8489742, 0)
+sprite_frames = SubResource("SpriteFrames_pnjrc")
+animation = &"strike_left"
+frame_progress = 0.8587909
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=104955677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5063076, 0)
+shape = SubResource("CylinderShape3D_byo1p")
+
+[node name="RotationIndicator" type="Sprite3D" parent="." unique_id=1174749016]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.01, 0)
+modulate = Color(0.92941177, 0, 0, 0.78431374)
+axis = 1
+texture = ExtResource("14_aeib5")
+
+[node name="SelectionZone" type="Area3D" parent="." unique_id=177042726]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SelectionZone" unique_id=1842910218]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 2.3205476, 0)
+shape = SubResource("BoxShape3D_k4fsl")
+
+[connection signal="mouse_entered" from="SelectionZone" to="." method="_on_selection_zone_mouse_entered"]
+[connection signal="mouse_exited" from="SelectionZone" to="." method="_on_selection_zone_mouse_exited"]
